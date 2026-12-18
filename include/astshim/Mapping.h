@@ -47,14 +47,14 @@ this (such as transforming coordinates and resampling grids of data).
 
 In addition to those attributes common to @ref Object,
 Mapping also has the following attributes:
-- @ref Mapping_Invert "Invert": Is the mapping inverted?
-- @ref Mapping_IsLinear "IsLinear": Is the Mapping linear?
-- @ref Mapping_IsSimple "IsSimple": Has the Mapping been simplified?
-- @ref Mapping_NIn "NIn": Number of input coordinates for a Mapping
-- @ref Mapping_NOut "NOut": Number of output coordinates for a Mapping
-- @ref Mapping_Report "Report": Report transformed coordinates to stdout?
-- @ref Mapping_TranForward "TranForward": Is the forward transformation defined?
-- @ref Mapping_TranInverse "TranInverse": Is the inverse transformation defined?
+- @sphinxref{astshim-Mapping_Invert,Invert}: Is the mapping inverted?
+- @sphinxref{astshim-Mapping_IsLinear,IsLinear}: Is the Mapping linear?
+- @sphinxref{astshim-Mapping_IsSimple,IsSimple}: Has the Mapping been simplified?
+- @sphinxref{astshim-Mapping_NIn,NIn}: Number of input coordinates for a Mapping
+- @sphinxref{astshim-Mapping_NOut,NOut}: Number of output coordinates for a Mapping
+- @sphinxref{astshim-Mapping_Report,Report}: Report transformed coordinates to stdout?
+- @sphinxref{astshim-Mapping_TranForward,TranForward}: Is the forward transformation defined?
+- @sphinxref{astshim-Mapping_TranInverse,TranInverse}: Is the inverse transformation defined?
 */
 class Mapping : public Object {
     friend class Object;
@@ -72,42 +72,42 @@ public:
     std::shared_ptr<Mapping> copy() const { return std::static_pointer_cast<Mapping>(copyPolymorphic()); }
 
     /**
-    Get @ref Mapping_NIn "NIn": the number of input axes
+    Get @sphinxref{astshim-Mapping_NIn,NIn}: the number of input axes
     */
     int getNIn() const { return getI("NIn"); }
 
     /**
-    Get @ref Mapping_NOut "NOut": the number of output axes
+    Get @sphinxref{astshim-Mapping_NOut,NOut}: the number of output axes
     */
     int getNOut() const { return getI("NOut"); }
 
     /**
-    Get @ref Mapping_IsSimple "IsSimple": has the mapping been simplified?
+    Get @sphinxref{astshim-Mapping_IsSimple,IsSimple}: has the mapping been simplified?
     */
     bool getIsSimple() const { return getI("IsSimple"); }
 
     /**
     Is this an inverted mapping?
 
-    Note: this gets the @ref Mapping_Invert "Invert" attribute.
+    Note: this gets the @sphinxref{astshim-Mapping_Invert,Invert} attribute.
     This method is not called `getInvert` because that sounds like it might return the inverse.
     */
     bool isInverted() const { return getB("Invert"); }
 
     /**
-    Get @ref Mapping_IsLinear "IsLinear": is the Mapping linear?
+    Get @sphinxref{astshim-Mapping_IsLinear,IsLinear}: is the Mapping linear?
     */
     bool getIsLinear() const { return getB("IsLinear"); }
 
     /**
-    Get @ref Mapping_Report "Report": report transformed coordinates to stdout?
+    Get @sphinxref{astshim-Mapping_Report,Report}: report transformed coordinates to stdout?
     */
     bool getReport() const { return getB("Report"); }
 
     /**
     Is the forward transform available?
 
-    @note This gets the @ref Mapping_TranForward "TranForward" attribute,
+    @note This gets the @sphinxref{astshim-Mapping_TranForward,TranForward} attribute,
     but is named `hasForward` instead of `getTranForward` for clarity,
     since it does not return a transform.
     */
@@ -116,7 +116,7 @@ public:
     /**
     Is the inverse transform available?
 
-    @note This gets the @ref Mapping_TranInverse "TranInverse" attribute,
+    @note This gets the @sphinxref{astshim-Mapping_TranInverse,TranInverse} attribute,
     but is named `hasInverse` instead of `getTranInverse` for clarity,
     since it does not return a transform.
     */
@@ -125,7 +125,7 @@ public:
     /**
     Get an inverse mapping
 
-    An inverse mapping is a deep copy of a mapping whose @ref Mapping_Invert "Invert" attribute
+    An inverse mapping is a deep copy of a mapping whose @sphinxref{astshim-Mapping_Invert,Invert} attribute
     has been toggled, as indicated by @ref isInverted. This swaps the meaning of "input" and "output",
     and of "forward" and "inverse". Thus it swaps the behavior of @ref applyForward and @ref applyInverse,
     @ref getNIn and @ref getNOut, @ref hasForward and @ref hasInverse and so on.
@@ -220,7 +220,7 @@ public:
     }
 
     /**
-    Set @ref Mapping_Report "Report": report transformed coordinates to stdout?
+    Set @sphinxref{astshim-Mapping_Report,Report}: report transformed coordinates to stdout?
     */
     void setReport(bool report) { setB("Report", report); }
 

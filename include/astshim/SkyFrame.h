@@ -49,19 +49,19 @@ in more conventional ways for display by using @ref format.
 SkyFrame provides the following attributes, in addition to those provided by @ref Frame,
 @ref Mapping and @ref Object
 
-- @ref SkyFrame_AlignOffset "AlignOffset": align SkyFrames using the offset coordinate system?
-- @ref SkyFrame_AsTime "AsTime(axis)": format celestial coordinates as times?
-- @ref SkyFrame_Equinox "Equinox": epoch of the mean equinox.
-- @ref SkyFrame_IsLatAxis "IsLatAxis(axis)": is the specified axis the latitude axis?
-- @ref SkyFrame_IsLonAxis "IsLonAxis(axis)": is the specified axis the longitude axis?
-- @ref SkyFrame_LatAxis "LatAxis": index of the latitude axis.
-- @ref SkyFrame_LonAxis "LonAxis": index of the longitude axis.
-- @ref SkyFrame_NegLon "NegLon": display longitude values in the range [-pi,pi]?
-- @ref SkyFrame_Projection "Projection": sky projection description.
-- @ref SkyFrame_SkyRef "SkyRef(axis)": position defining location of the offset coordinate system.
-- @ref SkyFrame_SkyRefIs "SkyRefIs": selects the nature of the offset coordinate system.
-- @ref SkyFrame_SkyRefP "SkyRefP(axis)": position defining orientation of the offset coordinate system.
-- @ref SkyFrame_SkyTol "SkyTol": smallest significant shift in sky coordinates.
+- @sphinxref{astshim-SkyFrame_AlignOffset,AlignOffset}: align SkyFrames using the offset coordinate system?
+- @sphinxref{astshim-SkyFrame_AsTime,AsTime(axis)}: format celestial coordinates as times?
+- @sphinxref{astshim-SkyFrame_Equinox,Equinox}: epoch of the mean equinox.
+- @sphinxref{astshim-SkyFrame_IsLatAxis,IsLatAxis(axis)}: is the specified axis the latitude axis?
+- @sphinxref{astshim-SkyFrame_IsLonAxis,IsLonAxis(axis)}: is the specified axis the longitude axis?
+- @sphinxref{astshim-SkyFrame_LatAxis,LatAxis}: index of the latitude axis.
+- @sphinxref{astshim-SkyFrame_LonAxis,LonAxis}: index of the longitude axis.
+- @sphinxref{astshim-SkyFrame_NegLon,NegLon}: display longitude values in the range [-pi,pi]?
+- @sphinxref{astshim-SkyFrame_Projection,Projection}: sky projection description.
+- @sphinxref{astshim-SkyFrame_SkyRef,SkyRef(axis)}: position defining location of the offset coordinate system.
+- @sphinxref{astshim-SkyFrame_SkyRefIs,SkyRefIs}: selects the nature of the offset coordinate system.
+- @sphinxref{astshim-SkyFrame_SkyRefP,SkyRefP(axis)}: position defining orientation of the offset coordinate system.
+- @sphinxref{astshim-SkyFrame_SkyTol,SkyTol}: smallest significant shift in sky coordinates.
 */
 class SkyFrame : public Frame {
     friend class Object;
@@ -116,7 +116,7 @@ public:
         supplying SkyFrames to @ref convert),
         account will be taken of the nature of the celestial coordinate
         systems they represent, together with any qualifying mean Equinox or
-        Epoch values, etc. The @ref Frame_AlignSystem "AlignSystem" attribute will also be taken into
+        Epoch values, etc. The @sphinxref{astshim-Frame_AlignSystem,AlignSystem} attribute will also be taken into
         account. The results will therefore fully reflect the
         relationship between positions on the sky measured in the two
         systems.
@@ -137,34 +137,34 @@ public:
     /// Return a deep copy of this object.
     std::shared_ptr<SkyFrame> copy() const { return std::static_pointer_cast<SkyFrame>(copyPolymorphic()); }
 
-    /// Get @ref SkyFrame_AlignOffset "AlignOffset": align SkyFrames using the offset coordinate system?
+    /// Get @sphinxref{astshim-SkyFrame_AlignOffset,AlignOffset}: align SkyFrames using the offset coordinate system?
     bool getAlignOffset() const { return getB("AlignOffset"); }
 
-    /// Get @ref SkyFrame_AsTime "AsTime(axis)" for one axis: format celestial coordinates as times?
+    /// Get @sphinxref{astshim-SkyFrame_AsTime,AsTime(axis)} for one axis: format celestial coordinates as times?
     bool getAsTime(int axis) const { return getB(detail::formatAxisAttr("AsTime", axis)); }
 
-    /// Get @ref SkyFrame_Equinox "Equinox": epoch of the mean equinox.
+    /// Get @sphinxref{astshim-SkyFrame_Equinox,Equinox}: epoch of the mean equinox.
     double getEquinox() const { return getD("Equinox"); }
 
-    /// Get @ref SkyFrame_IsLatAxis "IsLatAxis(axis)" for one axis: is the specified axis the latitude axis?
+    /// Get @sphinxref{astshim-SkyFrame_IsLatAxis,IsLatAxis(axis)} for one axis: is the specified axis the latitude axis?
     bool getIsLatAxis(int axis) const { return getB(detail::formatAxisAttr("IsLatAxis", axis)); }
 
-    /// Get @ref SkyFrame_IsLonAxis "IsLonAxis(axis)" for one axis: is the specified axis the longitude axis?
+    /// Get @sphinxref{astshim-SkyFrame_IsLonAxis,IsLonAxis(axis)} for one axis: is the specified axis the longitude axis?
     bool getIsLonAxis(int axis) const { return getB(detail::formatAxisAttr("IsLonAxis", axis)); }
 
-    /// Get @ref SkyFrame_LatAxis "LatAxis": index of the latitude axis.
+    /// Get @sphinxref{astshim-SkyFrame_LatAxis,LatAxis}: index of the latitude axis.
     int getLatAxis() const { return getI("LatAxis"); }
 
-    /// Get @ref SkyFrame_LonAxis "LonAxis": index of the longitude axis.
+    /// Get @sphinxref{astshim-SkyFrame_LonAxis,LonAxis}: index of the longitude axis.
     int getLonAxis() const { return getI("LonAxis"); }
 
-    /// Get @ref SkyFrame_NegLon "NegLon": display longitude values in the range [-pi,pi]?
+    /// Get @sphinxref{astshim-SkyFrame_NegLon,NegLon}: display longitude values in the range [-pi,pi]?
     bool getNegLon() const { return getB("NegLon"); }
 
-    /// Get @ref SkyFrame_Projection "Projection": sky projection description.
+    /// Get @sphinxref{astshim-SkyFrame_Projection,Projection}: sky projection description.
     std::string getProjection() const { return getC("Projection"); }
 
-    /// Get @ref SkyFrame_SkyRef "SkyRef" for both axes:
+    /// Get @sphinxref{astshim-SkyFrame_SkyRef,SkyRef} for both axes:
     /// position defining location of the offset coordinate system.
     std::vector<double> getSkyRef() const {
         std::vector<double> ret;
@@ -174,10 +174,10 @@ public:
         return ret;
     }
 
-    /// Get @ref SkyFrame_SkyRefIs "SkyRefIs": selects the nature of the offset coordinate system.
+    /// Get @sphinxref{astshim-SkyFrame_SkyRefIs,SkyRefIs}: selects the nature of the offset coordinate system.
     std::string getSkyRefIs() const { return getC("SkyRefIs"); }
 
-    /// Get @ref SkyFrame_SkyRefP "SkyRefP" for both axes:
+    /// Get @sphinxref{astshim-SkyFrame_SkyRefP,SkyRefP} for both axes:
     /// position defining orientation of the offset coordinate system.
     std::vector<double> getSkyRefP() const {
         std::vector<double> ret;
@@ -187,25 +187,25 @@ public:
         return ret;
     }
 
-    /// Get @ref SkyFrame_SkyTol "SkyTol": smallest significant shift in sky coordinates.
+    /// Get @sphinxref{astshim-SkyFrame_SkyTol,SkyTol}: smallest significant shift in sky coordinates.
     double getSkyTol() const { return getD("SkyTol"); }
 
-    /// Set @ref SkyFrame_AlignOffset "AlignOffset": align SkyFrames using the offset coordinate system?
+    /// Set @sphinxref{astshim-SkyFrame_AlignOffset,AlignOffset}: align SkyFrames using the offset coordinate system?
     void setAlignOffset(bool alignOffset) { setB("AlignOffset", alignOffset); }
 
-    /// Set @ref SkyFrame_AsTime "AsTime(axis)" for one axis: format celestial coordinates as times?
+    /// Set @sphinxref{astshim-SkyFrame_AsTime,AsTime(axis)} for one axis: format celestial coordinates as times?
     void setAsTime(int axis, bool asTime) { setB(detail::formatAxisAttr("AsTime", axis), asTime); }
 
-    /// Set @ref SkyFrame_Equinox "Equinox": epoch of the mean equinox.
+    /// Set @sphinxref{astshim-SkyFrame_Equinox,Equinox}: epoch of the mean equinox.
     void setEquinox(double equinox) { setD("Equinox", equinox); }
 
-    /// Set @ref SkyFrame_NegLon "NegLon": display longitude values in the range [-pi,pi]?
+    /// Set @sphinxref{astshim-SkyFrame_NegLon,NegLon}: display longitude values in the range [-pi,pi]?
     void setNegLon(bool negLon) { setB("NegLon", negLon); }
 
-    /// Set @ref SkyFrame_Projection "Projection": sky projection description.
+    /// Set @sphinxref{astshim-SkyFrame_Projection,Projection}: sky projection description.
     void setProjection(std::string const &projection) { setC("Projection", projection); }
 
-    /// Set @ref SkyFrame_SkyRef "SkyRef": position defining location of the offset coordinate system.
+    /// Set @sphinxref{astshim-SkyFrame_SkyRef,SkyRef}: position defining location of the offset coordinate system.
     void setSkyRef(std::vector<double> const &skyRef) {
         detail::assertEqual(skyRef.size(), "skyRef length", 2u, "number of axes");
         for (int i = 0; i < 2; ++i) {
@@ -213,10 +213,10 @@ public:
         }
     }
 
-    /// Set @ref SkyFrame_SkyRefIs "SkyRefIs": selects the nature of the offset coordinate system.
+    /// Set @sphinxref{astshim-SkyFrame_SkyRefIs,SkyRefIs}: selects the nature of the offset coordinate system.
     void setSkyRefIs(std::string const &skyRefIs) { setC("SkyRefIs", skyRefIs); }
 
-    /// Set @ref SkyFrame_SkyRefP "SkyRefP": position defining orientation of the offset coordinate system.
+    /// Set @sphinxref{astshim-SkyFrame_SkyRefP,SkyRefP}: position defining orientation of the offset coordinate system.
     void setSkyRefP(std::vector<double> const &skyRefP) {
         detail::assertEqual(skyRefP.size(), "skyRefP length", 2u, "number of axes");
         for (int i = 0; i < 2; ++i) {
@@ -224,7 +224,7 @@ public:
         }
     }
 
-    /// Set @ref SkyFrame_SkyTol "SkyTol": smallest significant shift in sky coordinates.
+    /// Set @sphinxref{astshim-SkyFrame_SkyTol,SkyTol}: smallest significant shift in sky coordinates.
     void setSkyTol(double skyTol) { setD("SkyTol", skyTol); }
 
     /**

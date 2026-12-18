@@ -42,9 +42,9 @@ an iterative method can be used to evaluate the inverse based only on the forwar
 
 All those of @ref Mapping plus:
 
-- @ref PolyMap_IterInverse "IterInverse": provide an iterative inverse transformation?
-- @ref PolyMap_NIterInverse "NIterInverse": maximum number of iterations for iterative inverse.
-- @ref PolyMap_TolInverse "TolInverse": target relative error for iterative inverse.
+- @sphinxref{astshim-PolyMap_IterInverse,IterInverse}: provide an iterative inverse transformation?
+- @sphinxref{astshim-PolyMap_NIterInverse,NIterInverse}: maximum number of iterations for iterative inverse.
+- @sphinxref{astshim-PolyMap_TolInverse,TolInverse}: target relative error for iterative inverse.
 */
 class PolyMap : public Mapping {
     friend class Object;
@@ -118,8 +118,8 @@ public:
         is provided.
     @param[in] nout  Number of output coordinates.
     @param[in] options  Comma-separated list of attribute assignments. Useful attributes include:
-        @ref PolyMap_IterInverse "IterInverse", @ref PolyMap_NIterInverse "NIterInverse" and
-        @ref PolyMap_TolInverse "TolInverse".
+        @sphinxref{astshim-PolyMap_IterInverse,IterInverse}, @sphinxref{astshim-PolyMap_NIterInverse,NIterInverse} and
+        @sphinxref{astshim-PolyMap_TolInverse,TolInverse}.
 
     @throws std::invalid_argument if the forward transform is not specified (coeff_f is empty)
     */
@@ -137,13 +137,13 @@ public:
     /// Return a deep copy of this object.
     std::shared_ptr<PolyMap> copy() const { return std::static_pointer_cast<PolyMap>(copyPolymorphic()); }
 
-    /// Get @ref PolyMap_IterInverse "IterInverse": does this provide an iterative inverse transformation?
+    /// Get @sphinxref{astshim-PolyMap_IterInverse,IterInverse}: does this provide an iterative inverse transformation?
     bool getIterInverse() const { return getB("IterInverse"); }
 
-    /// Get @ref PolyMap_NIterInverse "NIterInverse": maximum number of iterations for iterative inverse.
+    /// Get @sphinxref{astshim-PolyMap_NIterInverse,NIterInverse}: maximum number of iterations for iterative inverse.
     int getNIterInverse() const { return getI("NIterInverse"); }
 
-    /// Get @ref PolyMap_TolInverse "TolInverse": target relative error for iterative inverse.
+    /// Get @sphinxref{astshim-PolyMap_TolInverse,TolInverse}: target relative error for iterative inverse.
     double getTolInverse() const { return getD("TolInverse"); }
 
     /**

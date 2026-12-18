@@ -1,10 +1,13 @@
-namespace ast {
-/**
-@page mathmap_attributes MathMap Attributes
+.. _astshim-MathMap_Attributes:
 
-@section MathMap_Attributes MathMap Attributes
+##################
+MathMap attributes
+##################
 
-@subsection MathMap_Seed Seed
+.. _astshim-MathMap_Seed:
+
+Seed
+----
 
 Random number seed
 
@@ -24,49 +27,55 @@ same MathMap or from another one.
 Clearing the Seed attribute gives it a new unpredictable default
 value.
 
+.. _astshim-MathMap_SimpFI:
 
-@subsection MathMap_SimpFI SimpFI
+SimpFI
+------
 
 Forward-inverse MathMap pairs simplify?
 
-This attribute should be set to a `true` value if applying a
-@ref MathMap's forward transformation, followed immediately by the matching
+This attribute should be set to a ``true`` value if applying a
+:cpp:any:`~ast::MathMap`'s forward transformation, followed immediately by the matching
 inverse transformation will always restore the original set of
 coordinates. It indicates that AST may replace such a sequence of
 operations by an identity Mapping (a UnitMap) if it is encountered
 while simplifying a compound Mapping (e.g. using astSimplify).
 
-By default, the MathMap_SimpFI "SimpFI" attribute is `false`,
+By default, the MathMap_SimpFI "SimpFI" attribute is ``false``,
 so that AST will not perform this simplification unless you
 have set MathMap_SimpFI "SimpFI" to indicate that it is safe to do so.
 
-### \anchor MathMap_SimpFI_Notes Notes
+.. _astshim-MathMap_SimpFI_Notes:
 
-- For simplification to occur, the two @ref MathMap "MathMaps" must be in series and
-    be identical (with textually identical transformation
-    functions). Functional equivalence is not sufficient.
+.. rubric:: Notes
 
-- The consent of both @ref MathMap "MathMaps" is required before simplification can
-    take place. If either has a MathMap_SimpFI "SimpFI" value of `false`, then simplification
-    will not occur.
+- For simplification to occur, the two :cpp:any:`MathMaps <ast::MathMap>` must be in series and
+  be identical (with textually identical transformation
+  functions). Functional equivalence is not sufficient.
+
+- The consent of both :cpp:any:`MathMaps <ast::MathMap>` is required before simplification can
+  take place. If either has a MathMap_SimpFI "SimpFI" value of ``false``, then simplification
+  will not occur.
 
 - The MathMap_SimpFI "SimpFI" attribute controls simplification only in the case where
-    a @ref MathMap's forward transformation is followed by the matching inverse
-    transformation. It does not apply if an inverse transformation is
-    followed by a forward transformation. This latter case is controlled
-    by the MathMap_SimpIF "SimpIF" attribute.
+  a :cpp:any:`~ast::MathMap`'s forward transformation is followed by the matching inverse
+  transformation. It does not apply if an inverse transformation is
+  followed by a forward transformation. This latter case is controlled
+  by the MathMap_SimpIF "SimpIF" attribute.
 
 - The "forward" and "inverse" transformations referred to are those
-    defined when the @ref MathMap is created (corresponding to the "fwd" and
-    "inv" parameters of its constructor function). If the @ref MathMap is
-    inverted, then the role of the MathMap_SimpFI "SimpFI" and MathMap_SimpIF "SimpIF"
-    attributes will be interchanged.
+  defined when the :cpp:any:`~ast::MathMap` is created (corresponding to the "fwd" and
+  "inv" parameters of its constructor function). If the :cpp:any:`~ast::MathMap` is
+  inverted, then the role of the MathMap_SimpFI "SimpFI" and MathMap_SimpIF "SimpIF"
+  attributes will be interchanged.
 
+.. _astshim-MathMap_SimpIF:
 
-@subsection MathMap_SimpIF SimpIF
+SimpIF
+------
 
 This attribute should be set to a non-zero value if applying a
-@ref MathMap's inverse transformation, followed immediately by the matching
+:cpp:any:`~ast::MathMap`'s inverse transformation, followed immediately by the matching
 forward transformation will always restore the original set of
 coordinates. It indicates that AST may replace such a sequence of
 operations by an identity Mapping (a UnitMap) if it is encountered
@@ -76,9 +85,6 @@ By default, the MathMap_SimpIF "SimpIF" attribute is zero, so that AST will not 
 this simplification unless you have set MathMap_SimpIF "SimpIF" to indicate that it is
 safe to do so.
 
-### Notes
+.. rubric:: Notes
 
-see @ref MathMap_SimpFI_Notes
-
-*/
-} // namespace ast
+see :ref:`SimpFI_Notes <astshim-MathMap_SimpFI_Notes>`

@@ -54,9 +54,9 @@ may be stored as part of a dataset and interpreted by other programs.
 In addition to those attributes provided by @ref Mapping and @ref Object,
 @ref MathMap has the following attributes:
 
-- @ref MathMap_Seed "Seed": Random number seed
-- @ref MathMap_SimpFI "SimpFI": Forward-inverse MathMap pairs simplify?
-- @ref MathMap_SimpIF "SimpIF": Inverse-forward MathMap pairs simplify?
+- @sphinxref{astshim-MathMap_Seed,Seed}: Random number seed
+- @sphinxref{astshim-MathMap_SimpFI,SimpFI}: Forward-inverse MathMap pairs simplify?
+- @sphinxref{astshim-MathMap_SimpIF,SimpIF}: Inverse-forward MathMap pairs simplify?
 */
 class MathMap : public Mapping {
     friend class Object;
@@ -392,17 +392,17 @@ public:
     std::shared_ptr<MathMap> copy() const { return std::static_pointer_cast<MathMap>(copyPolymorphic()); }
 
     /**
-    Get @ref MathMap_Seed "Seed": random number seed
+    Get @sphinxref{astshim-MathMap_Seed,Seed}: random number seed
     */
     int getSeed() const { return getI("Seed"); }
 
     /**
-    Get @ref MathMap_SimpFI "SimpFI": can forward-inverse MathMap pairs safely simplify?
+    Get @sphinxref{astshim-MathMap_SimpFI,SimpFI}: can forward-inverse MathMap pairs safely simplify?
     */
     bool getSimpFI() const { return getB("SimpFI"); }
 
     /**
-    Get @ref MathMap_SimpIF "SimpIF": can inverse-forward MathMap pairs safely simplify?
+    Get @sphinxref{astshim-MathMap_SimpIF,SimpIF}: can inverse-forward MathMap pairs safely simplify?
     */
     bool getSimpIF() const { return getB("SimpIF"); }
 

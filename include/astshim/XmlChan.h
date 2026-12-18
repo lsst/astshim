@@ -39,9 +39,9 @@ create a new Object from its textual representation.
 @ref XmlChan provides the following attributes, in addition to those provided
 by @ref Channel and @ref Object
 
-@ref XmlChan_XmlFormat "XmlFormat": system for formatting Objects as XML.
-@ref XmlChan_XmlLength "XmlLength": controls output buffer length; 0 for no limit.
-@ref XmlChan_XmlPrefix "XmlPrefix": the namespace prefix to use when writing.
+@sphinxref{astshim-XmlChan_XmlFormat,XmlFormat}: system for formatting Objects as XML.
+@sphinxref{astshim-XmlChan_XmlLength,XmlLength}: controls output buffer length; 0 for no limit.
+@sphinxref{astshim-XmlChan_XmlPrefix,XmlPrefix}: the namespace prefix to use when writing.
 */
 class XmlChan : public Channel {
 public:
@@ -69,22 +69,22 @@ public:
     XmlChan &operator=(XmlChan const &) = delete;
     XmlChan &operator=(XmlChan &&) = default;
 
-    /// Get @ref XmlChan_XmlFormat "XmlFormat" System for formatting Objects as XML.
+    /// Get @sphinxref{astshim-XmlChan_XmlFormat,XmlFormat} System for formatting Objects as XML.
     std::string getXmlFormat() const { return getC("XmlFormat"); }
 
-    /// Get @ref XmlChan_XmlLength "XmlLength": controls output buffer length.
+    /// Get @sphinxref{astshim-XmlChan_XmlLength,XmlLength}: controls output buffer length.
     int getXmlLength() const { return getI("XmlLength"); }
 
-    /// Get @ref XmlChan_XmlPrefix "XmlPrefix": the namespace prefix to use when writing.
+    /// Get @sphinxref{astshim-XmlChan_XmlPrefix,XmlPrefix}: the namespace prefix to use when writing.
     std::string getXmlPrefix() { return getC("XmlPrefix"); }
 
-    /// Set @ref XmlChan_XmlFormat "XmlFormat" System for formatting Objects as XML.
+    /// Set @sphinxref{astshim-XmlChan_XmlFormat,XmlFormat} System for formatting Objects as XML.
     void setXmlFormat(std::string const &format) { setC("XmlFormat", format); }
 
-    /// Set @ref XmlChan_XmlLength "XmlLength": controls output buffer length; 0 for no limit.
+    /// Set @sphinxref{astshim-XmlChan_XmlLength,XmlLength}: controls output buffer length; 0 for no limit.
     void setXmlLength(int len) { setI("XmlLength", len); }
 
-    /// Set @ref XmlChan_XmlPrefix "XmlPrefix": the namespace prefix to use when writing.
+    /// Set @sphinxref{astshim-XmlChan_XmlPrefix,XmlPrefix}: the namespace prefix to use when writing.
     void setXmlPrefix(std::string const &prefix) { setC("XmlPrefix", prefix); }
 };
 

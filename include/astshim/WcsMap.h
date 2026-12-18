@@ -107,12 +107,12 @@ than the degrees used by FITS-WCS).
 The type of FITS-WCS projection to be used and the coordinates
 (axes) to which it applies are specified when a @ref WcsMap is first
 created. The projection type may subsequently be determined
-using the @ref WcsMap_WcsType "WcsType" attribute and the coordinates on which it acts
-may be determined using the @ref WcsMap_WcsType "WcsAxis(lonlat)" attribute.
+using the @sphinxref{astshim-WcsMap_WcsType,WcsType} attribute and the coordinates on which it acts
+may be determined using the @sphinxref{astshim-WcsMap_WcsType,WcsAxis(lonlat)} attribute.
 
 Each @ref WcsMap also allows up to 100 "projection parameters" to be
 associated with each axis. These specify the precise form of the
-projection, and are accessed using @ref WcsMap_PVi_m "PVi_m" attribute,
+projection, and are accessed using @sphinxref{astshim-WcsMap_PVi_m,PVi_m} attribute,
 where "i" is the integer axis index (starting at 1), and "m" is an integer
 "parameter index" in the range 0 to 99. The number of projection
 parameters required by each projection, and their meanings, are
@@ -126,12 +126,12 @@ which do not have defaults defined in this paper.
 
 ### Attributes
 
-- @ref WcsMap_NatLat "NatLat": native latitude of the reference point of a FITS-WCS projection.
-- @ref WcsMap_NatLon "NatLon": native longitude of the reference point of a FITS-WCS projection.
-- @ref WcsMap_PVi_m "PVi_m": FITS-WCS projection parameters.
-- @ref WcsMap_PVMax "PVMax": maximum number of FITS-WCS projection parameters.
-- @ref WcsMap_WcsAxis "WcsAxis(lonlat)": FITS-WCS projection axes.
-- @ref WcsMap_WcsType "WcsType": FITS-WCS projection type.
+- @sphinxref{astshim-WcsMap_NatLat,NatLat}: native latitude of the reference point of a FITS-WCS projection.
+- @sphinxref{astshim-WcsMap_NatLon,NatLon}: native longitude of the reference point of a FITS-WCS projection.
+- @sphinxref{astshim-WcsMap_PVi_m,PVi_m}: FITS-WCS projection parameters.
+- @sphinxref{astshim-WcsMap_PVMax,PVMax}: maximum number of FITS-WCS projection parameters.
+- @sphinxref{astshim-WcsMap_WcsAxis,WcsAxis(lonlat)}: FITS-WCS projection axes.
+- @sphinxref{astshim-WcsMap_WcsType,WcsType}: FITS-WCS projection type.
 
 ### Notes
 
@@ -177,7 +177,7 @@ public:
                         they do not have default values (as defined in the FITS-WCS
                         paper).
 
-    @warning The validity of any projection parameters given via the @ref WcsMap_PVi_m PVi_m
+    @warning The validity of any projection parameters given via the @sphinxref{astshim-WcsMap_PVi_m,PVi_m}
     parameter in the "options" string is not checked at construction.
     However, their validity is checked when the resulting
     WcsMap is used to transform coordinates, and an error will
@@ -223,17 +223,17 @@ public:
     /// Return a deep copy of this object.
     std::shared_ptr<WcsMap> copy() const { return std::static_pointer_cast<WcsMap>(copyPolymorphic()); }
 
-    /// get @ref WcsMap_NatLat "NatLat": native latitude of the reference point of a FITS-WCS projection.
+    /// get @sphinxref{astshim-WcsMap_NatLat,NatLat}: native latitude of the reference point of a FITS-WCS projection.
     double getNatLat() const { return getD("NatLat"); }
 
-    /// get @ref WcsMap_NatLon "NatLon": native longitude of the reference point of a FITS-WCS projection.
+    /// get @sphinxref{astshim-WcsMap_NatLon,NatLon}: native longitude of the reference point of a FITS-WCS projection.
     double getNatLon() const { return getD("NatLon"); }
 
     /**
-    Get @ref WcsMap_PVi_m "PVi_m" for one value of i and m: a FITS-WCS projection parameter.
+    Get @sphinxref{astshim-WcsMap_PVi_m,PVi_m} for one value of i and m: a FITS-WCS projection parameter.
 
     @param[in] i  Axis index, starting at 1
-    @param[in] m  Parameter number, in range 1 to @ref WcsMap_PVMax "PVMax"
+    @param[in] m  Parameter number, in range 1 to @sphinxref{astshim-WcsMap_PVMax,PVMax}
     */
     double getPVi_m(int i, int m) const {
         std::stringstream os;
@@ -241,18 +241,18 @@ public:
         return getD(os.str());
     }
 
-    /// Get @ref WcsMap_PVMax "PVMax(axis)" for one axis: maximum number of FITS-WCS projection parameters.
+    /// Get @sphinxref{astshim-WcsMap_PVMax,PVMax(axis)} for one axis: maximum number of FITS-WCS projection parameters.
     int getPVMax(int axis) const { return getI(detail::formatAxisAttr("PVMax", axis)); }
 
     /**
-    Get @ref WcsMap_WcsAxis FITS-WCS projection axis for longitude, latitude.
+    Get @sphinxref{astshim-WcsMap_WcsAxis,WcsAxis} FITS-WCS projection axis for longitude, latitude.
     */
     std::pair<int, int> getWcsAxis() const {
         return std::make_pair(getI(detail::formatAxisAttr("WcsAxis", 1)),
                               getI(detail::formatAxisAttr("WcsAxis", 2)));
     }
 
-    /// Get @ref WcsMap_WcsType "WcsType": FITS-WCS projection type.
+    /// Get @sphinxref{astshim-WcsMap_WcsType,WcsType}: FITS-WCS projection type.
     WcsType getWcsType() const { return static_cast<WcsType>(getI("WcsType")); }
 
 protected:

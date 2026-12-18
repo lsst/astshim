@@ -49,8 +49,8 @@ may also be performed.
 In addition to those attributes provided by @ref Mapping and @ref Object,
 @ref LutMap has the following attributes:
 
-- @ref LutMap_LutEpsilon "LutEpsilon": The relative error of the values in the table.
-- @ref LutMap_LutInterp "LutInterp": The interpolation method to use between table entries.
+- @sphinxref{astshim-LutMap_LutEpsilon,LutEpsilon}: The relative error of the values in the table.
+- @sphinxref{astshim-LutMap_LutInterp,LutInterp}: The interpolation method to use between table entries.
 
 ### Notes
 
@@ -90,12 +90,12 @@ public:
     std::shared_ptr<LutMap> copy() const { return std::static_pointer_cast<LutMap>(copyPolymorphic()); }
 
     /**
-    Get attribute @ref LutMap_LutEpsilon "LutEpsilon": the relative error of the values in the table.
+    Get attribute @sphinxref{astshim-LutMap_LutEpsilon,LutEpsilon}: the relative error of the values in the table.
     */
     double getLutEpsilon() const { return getD("LutEpsilon"); }
 
     /**
-    Get attribute @ref LutMap_LutInterp "LutInterp": the interpolation method to use between table entries.
+    Get attribute @sphinxref{astshim-LutMap_LutInterp,LutInterp}: the interpolation method to use between table entries.
     */
     int getLutInterp() const { return getI("LutInterp"); }
 

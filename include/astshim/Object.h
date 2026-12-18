@@ -40,13 +40,13 @@ Abstract base class for all AST objects
 
 Object provides the following attributes:
 
-- @ref Object_Class "Class": object class name (use @ref getClassName)
-- @ref Object_ID "ID": object identification string that is not copied.
-- @ref Object_Ident "Ident": object identification string that is copied.
-- @ref Object_NObject "NObject": number of Objects in class
-- @ref Object_ObjSize "ObjSize": the in-memory size of the Object in bytes
-- @ref Object_RefCount "RefCount": count of active Object pointers
-- @ref Object_UseDefs "UseDefs": allow use of default values for Object attributes?
+- @sphinxref{astshim-Object_Class,Class}: object class name (use @ref getClassName)
+- @sphinxref{astshim-Object_ID,ID}: object identification string that is not copied.
+- @sphinxref{astshim-Object_Ident,Ident}: object identification string that is copied.
+- @sphinxref{astshim-Object_NObject,NObject}: number of Objects in class
+- @sphinxref{astshim-Object_ObjSize,ObjSize}: the in-memory size of the Object in bytes
+- @sphinxref{astshim-Object_RefCount,RefCount}: count of active Object pointers
+- @sphinxref{astshim-Object_UseDefs,UseDefs}: allow use of default values for Object attributes?
 */
 class Object {
     friend class MapSplit;
@@ -131,38 +131,38 @@ public:
     }
 
     /**
-    Get @ref Object_Class "Class": the name of the class (e.g. ZoomMap)
+    Get @sphinxref{astshim-Object_Class,Class}: the name of the class (e.g. ZoomMap)
 
     Note: if AST returns "CmpMap" then the name will be changed
     to "SeriesMap" or "ParallelMap", as appropriate.
     */
     std::string getClassName() const { return detail::getClassName(getRawPtr()); }
 
-    /// Get @ref Object_ID "ID": object identification string that is not copied.
+    /// Get @sphinxref{astshim-Object_ID,ID}: object identification string that is not copied.
     std::string getID() const { return getC("ID"); }
 
-    /// Get @ref Object_Ident "Ident": object identification string that is copied.
+    /// Get @sphinxref{astshim-Object_Ident,Ident}: object identification string that is copied.
     std::string getIdent() const { return getC("Ident"); }
 
     /**
-    Get @ref Object_NObject "NObject": number of AST objects in existence of the same type
+    Get @sphinxref{astshim-Object_NObject,NObject}: number of AST objects in existence of the same type
     as the underlying AST class.
 
     @warning Intended only for debugging astshim.
     */
     int getNObject() const { return getI("NObject"); }
 
-    /// Get @ref Object_ObjSize "ObjSize": the in-memory size of the AST object in bytes.
+    /// Get @sphinxref{astshim-Object_ObjSize,ObjSize}: the in-memory size of the AST object in bytes.
     int getObjSize() const { return getI("ObjSize"); }
 
     /**
-    Get @ref Object_RefCount "RefCount": number of active pointers to the underlying AST object
+    Get @sphinxref{astshim-Object_RefCount,RefCount}: number of active pointers to the underlying AST object
 
     @warning Intended only for debugging astshim.
     */
     int getRefCount() const { return getI("RefCount"); }
 
-    /// Get @ref Object_UseDefs "UseDefs": allow use of default values for Object attributes?
+    /// Get @sphinxref{astshim-Object_UseDefs,UseDefs}: allow use of default values for Object attributes?
     bool getUseDefs() const { return getB("UseDefs"); }
 
     /**
@@ -214,13 +214,13 @@ public:
     */
     bool same(Object const &other) const { return astSame(getRawPtr(), other.getRawPtr()); }
 
-    /// Set @ref Object_ID "ID": object identification string that is not copied.
+    /// Set @sphinxref{astshim-Object_ID,ID}: object identification string that is not copied.
     void setID(std::string const &id) { setC("ID", id); }
 
-    /// Set @ref Object_Ident "Ident": object identification string that is copied.
+    /// Set @sphinxref{astshim-Object_Ident,Ident}: object identification string that is copied.
     void setIdent(std::string const &ident) { setC("Ident", ident); }
 
-    /// Set @ref Object_UseDefs "UseDefs": allow use of default values for Object attributes?
+    /// Set @sphinxref{astshim-Object_UseDefs,UseDefs}: allow use of default values for Object attributes?
     void setUseDefs(bool usedefs) { setB("UseDefs", usedefs); }
 
     /**

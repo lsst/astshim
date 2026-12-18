@@ -116,7 +116,7 @@ sub-strings within the text. (See the Escape attribute for a
 description of these escape sequences). It is usually inappropriate
 for AST to return strings containing such escape sequences when
 called by application code. For instance, an application which
-displays the value of the @ref Frame_Title "Title" attribute
+displays the value of the @sphinxref{astshim-Frame_Title,Title} attribute
 of a Frame usually does
 not want the displayed string to include potentially long escape
 sequences which a human read would have difficuly interpreting.

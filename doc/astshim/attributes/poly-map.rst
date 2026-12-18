@@ -1,10 +1,13 @@
-namespace ast {
-/**
-@page polymap_attributes PolyMap Attributes
+.. _astshim-PolyMap_Attributes:
 
-@section PolyMap_Attributes PolyMap Attributes
+##################
+PolyMap attributes
+##################
 
-@subsection PolyMap_IterInverse IterInverse
+.. _astshim-PolyMap_IterInverse:
+
+IterInverse
+-----------
 
 Provide an iterative inverse transformation? (bool)
 
@@ -22,45 +25,46 @@ outputs of the original PolyMap.
 Note: if IterInverse is true then the iterative inverse is used by
 applyInverse, even if inverse coefficients are also supplied.
 
-The @ref PolyMap_NIterInverse "NIterInverse" and @ref PolyMap_TolInverse "TolInverse"
+The :ref:`NIterInverse <astshim-PolyMap_NIterInverse>` and :ref:`TolInverse <astshim-PolyMap_TolInverse>`
 attributes provide parameters that control the behaviour of the inverse approximation method.
 
 The iterative inverse returns nan axis values at positions
 for which the inverse transformation is undefined. For instance,
-if the forward transformation is y = x*x, the iterative inverse
+if the forward transformation is y = x\ *x, the iterative inverse
 will return x = nan at y = -1. If the inverse transformation
 is multiply defined, the position returned by the iterative inverse
 will be the position of the solution that is closest to the
-supplied position. For instance, using the above example, y = x*x,
+supplied position. For instance, using the above example, y = x*\ x,
 the iterative inverse will return x = +2 at y = 4, because x = +2
 is the closest solution to 4 (the other solution is x = -2).
 
+.. _astshim-PolyMap_NIterInverse:
 
-@subsection PolyMap_NIterInverse NIterInverse
+NIterInverse
+------------
 
 Maximum number of iterations for the iterative inverse transformation. (int)
 
 This attribute controls the iterative inverse transformation
-used if the @ref PolyMap_IterInverse "IterInverse" attribute is non-zero.
+used if the :ref:`IterInverse <astshim-PolyMap_IterInverse>` attribute is non-zero.
 
 Its value gives the maximum number of iterations of the
 Newton-Raphson algorithm to be used for each transformed position.
-The default value is 4. See also attribute @ref PolyMap_TolInverse "TolInverse".
+The default value is 4. See also attribute :ref:`TolInverse <astshim-PolyMap_TolInverse>`.
 
+.. _astshim-PolyMap_TolInverse:
 
-@subsection PolyMap_TolInverse TolInverse
+TolInverse
+----------
 
 Target relative error for the iterative inverse transformation. (double)
 
 This attribute controls the iterative inverse transformation
-used if the @ref PolyMap_IterInverse "IterInverse" attribute is non-zero.
+used if the :ref:`IterInverse <astshim-PolyMap_IterInverse>` attribute is non-zero.
 
 Its value gives the target relative error in teh axis values of
 each transformed position. Further iterations will be performed
 until the target relative error is reached, or the maximum number
-of iterations given by attribute @ref PolyMap_NIterInverse "NIterInverse" is reached.
+of iterations given by attribute :ref:`NIterInverse <astshim-PolyMap_NIterInverse>` is reached.
 
 The default value is 1.0E-6.
-
-*/
-} // namespace ast

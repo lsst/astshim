@@ -1,10 +1,13 @@
-namespace ast {
-/**
-@page sphmap_attributes SphMap Attributes
+.. _astshim-SphMap_Attributes:
 
-@section SphMap_Attributes SphMap Attributes
+#################
+SphMap attributes
+#################
 
-@subsection SphMap_UnitRadius UnitRadius
+.. _astshim-SphMap_UnitRadius:
+
+UnitRadius
+----------
 
 SphMap input vectors lie on a unit sphere? (bool)
 
@@ -27,27 +30,30 @@ length, the input vector may not have. This will, in general,
 change the coordinate values, so it prevents the pair of SphMaps
 being simplified.
 
-### Notes
+.. rubric:: Notes
 
 - This attribute is intended mainly for use when SphMaps are
-involved in a sequence of Mappings which project (e.g.) a
-dataset on to the celestial sphere. By regarding the celestial
-sphere as a unit sphere (and setting UnitRadius to be non-zero)
-it becomes possible to cancel the SphMaps present, along with
-associated sky projections, when two datasets are aligned using
-celestial coordinates. This often considerably improves
-performance.
+  involved in a sequence of Mappings which project (e.g.) a
+  dataset on to the celestial sphere. By regarding the celestial
+  sphere as a unit sphere (and setting UnitRadius to be non-zero)
+  it becomes possible to cancel the SphMaps present, along with
+  associated sky projections, when two datasets are aligned using
+  celestial coordinates. This often considerably improves
+  performance.
 
 - Such a situations often arises when interpreting FITS data and
-is handled automatically by the FitsChan class.
+  is handled automatically by the FitsChan class.
 
 - The value of the UnitRadius attribute is used only to control
-the simplification of Mappings and has no effect on the value of
-the coordinates transformed by a SphMap. The lengths of the
-input 3-dimensional Cartesian vectors supplied are always
-ignored, even if UnitRadius is non-zero.
+  the simplification of Mappings and has no effect on the value of
+  the coordinates transformed by a SphMap. The lengths of the
+  input 3-dimensional Cartesian vectors supplied are always
+  ignored, even if UnitRadius is non-zero.
 
-@subsection SphMap_PolarLong PolarLong
+.. _astshim-SphMap_PolarLong:
+
+PolarLong
+---------
 
 The longitude value to assign to either pole (radians). (double)
 
@@ -55,6 +61,3 @@ This attribute holds the longitude value, in radians, to be
 returned when a Cartesian position corresponding to either the north
 or south pole is transformed into spherical coordinates. The
 default value is zero.
-
-*/
-} // namespace ast

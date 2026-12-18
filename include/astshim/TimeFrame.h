@@ -65,10 +65,10 @@ attribute).
 TimeFrame has the following attributes in addition
 to those provided by @ref Frame, @ref Mapping and @ref Object
 
-- @ref TimeFrame_AlignTimeScale "AlignTimeScale": time scale in which to align TimeFrames.
-- @ref TimeFrame_LTOffset "LTOffset": the offset of Local Time from UTC, in hours.
-- @ref TimeFrame_TimeOrigin "TimeOrigin": the zero point for TimeFrame axis values.
-- @ref TimeFrame_TimeScale "TimeScale": the timescale used by the TimeFrame.
+- @sphinxref{astshim-TimeFrame_AlignTimeScale,AlignTimeScale}: time scale in which to align TimeFrames.
+- @sphinxref{astshim-TimeFrame_LTOffset,LTOffset}: the offset of Local Time from UTC, in hours.
+- @sphinxref{astshim-TimeFrame_TimeOrigin,TimeOrigin}: the zero point for TimeFrame axis values.
+- @sphinxref{astshim-TimeFrame_TimeScale,TimeScale}: the timescale used by the TimeFrame.
 
 Several of the Frame attributes inherited by the TimeFrame class
 refer to a specific axis of the Frame (for instance Unit(axis),
@@ -126,28 +126,28 @@ public:
         return result;
     }
 
-    /// Get @ref TimeFrame_AlignTimeScale "AlignTimeScale": time scale in which to align TimeFrames.
+    /// Get @sphinxref{astshim-TimeFrame_AlignTimeScale,AlignTimeScale}: time scale in which to align TimeFrames.
     std::string getAlignTimeScale() const { return getC("AlignTimeScale"); }
 
-    /// Get @ref TimeFrame_LTOffset "LTOffset": the offset of Local Time from UTC, in hours.
+    /// Get @sphinxref{astshim-TimeFrame_LTOffset,LTOffset}: the offset of Local Time from UTC, in hours.
     double getLTOffset() const { return getD("LTOffset"); }
 
-    /// Get @ref TimeFrame_TimeOrigin "TimeOrigin": the zero point for TimeFrame axis values.
+    /// Get @sphinxref{astshim-TimeFrame_TimeOrigin,TimeOrigin}: the zero point for TimeFrame axis values.
     double getTimeOrigin() const { return getD("TimeOrigin"); }
 
-    /// Get @ref TimeFrame_TimeScale "TimeScale": the timescale used by the TimeFrame.
+    /// Get @sphinxref{astshim-TimeFrame_TimeScale,TimeScale}: the timescale used by the TimeFrame.
     std::string getTimeScale() const { return getC("TimeScale"); }
 
-    /// Set @ref TimeFrame_AlignTimeScale "AlignTimeScale": time scale in which to align TimeFrames.
+    /// Set @sphinxref{astshim-TimeFrame_AlignTimeScale,AlignTimeScale}: time scale in which to align TimeFrames.
     void setAlignTimeScale(std::string const &scale) { return setC("AlignTimeScale", scale); }
 
-    /// Set @ref TimeFrame_LTOffset "LTOffset": the offset of Local Time from UTC, in hours.
+    /// Set @sphinxref{astshim-TimeFrame_LTOffset,LTOffset}: the offset of Local Time from UTC, in hours.
     void setLTOffset(double offset) { return setD("LTOffset", offset); }
 
-    /// Set @ref TimeFrame_TimeOrigin "TimeOrigin": the zero point for TimeFrame axis values.
+    /// Set @sphinxref{astshim-TimeFrame_TimeOrigin,TimeOrigin}: the zero point for TimeFrame axis values.
     void setTimeOrigin(double origin) { return setD("TimeOrigin", origin); }
 
-    /// Set @ref TimeFrame_TimeScale "TimeScale": the timescale used by the TimeFrame.
+    /// Set @sphinxref{astshim-TimeFrame_TimeScale,TimeScale}: the timescale used by the TimeFrame.
     void setTimeScale(std::string const &scale) { return setC("TimeScale", scale); }
 
 protected:

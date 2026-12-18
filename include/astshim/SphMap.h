@@ -38,8 +38,8 @@ from the origin (i.e. unit vectors).
 
 ### Attributes
 
-- @ref SphMap_UnitRadius "UnitRadius": input vectors lie on a unit sphere?
-- @ref SphMap_PolarLong "PolarLong": the longitude value to assign to either pole (radians).
+- @sphinxref{astshim-SphMap_UnitRadius,UnitRadius}: input vectors lie on a unit sphere?
+- @sphinxref{astshim-SphMap_PolarLong,PolarLong}: the longitude value to assign to either pole (radians).
 
 ### Notes
 
@@ -76,10 +76,10 @@ public:
     /// Return a deep copy of this object.
     std::shared_ptr<SphMap> copy() const { return std::static_pointer_cast<SphMap>(copyPolymorphic()); }
 
-    /// Get @ref SphMap_UnitRadius "UnitRadius": input vectors lie on a unit sphere?
+    /// Get @sphinxref{astshim-SphMap_UnitRadius,UnitRadius}: input vectors lie on a unit sphere?
     bool getUnitRadius() const { return getB("UnitRadius"); }
 
-    /// Get @ref SphMap_PolarLong "PolarLong": the longitude value to assign to either pole (radians).
+    /// Get @sphinxref{astshim-SphMap_PolarLong,PolarLong}: the longitude value to assign to either pole (radians).
     double getPolarLong() const { return getD("PolarLong"); }
 
 protected:

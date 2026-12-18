@@ -83,11 +83,11 @@ in the path between the @ref Frame "Frames".
 In addition to those attributes common to @ref Frame @ref Mapping and @ref Object,
 @ref FrameSet also has the following attributes:
 
-- @ref FrameSet_AllVariants "AllVariants": a list of all variant mappings stored with the current @ref Frame
-- @ref FrameSet_Base "Base": index of base @ref Frame, starting from 1
-- @ref FrameSet_Current "Current": index of current @ref Frame, starting from 1
-- @ref FrameSet_NFrame "NFrame": Number of Frames in a FrameSet
-- @ref FrameSet_Variant "Variant": name of variant mapping in use by current Frame
+- @sphinxref{astshim-FrameSet_AllVariants,AllVariants}: a list of all variant mappings stored with the current @ref Frame
+- @sphinxref{astshim-FrameSet_Base,Base}: index of base @ref Frame, starting from 1
+- @sphinxref{astshim-FrameSet_Current,Current}: index of current @ref Frame, starting from 1
+- @sphinxref{astshim-FrameSet_NFrame,NFrame}: Number of Frames in a FrameSet
+- @sphinxref{astshim-FrameSet_Variant,Variant}: name of variant mapping in use by current Frame
 
 Every FrameSet also inherits any further attributes that belong
 to its current @ref Frame, regardless of that @ref Frame's class. (For
@@ -215,9 +215,9 @@ public:
     Store a new variant @ref Mapping with the @ref getCurrent "current" @ref Frame.
 
     The newly added variant becomes the current variant (attribute
-    the @ref FrameSet_Variant "Variant" is set to `name`).
+    the @sphinxref{astshim-FrameSet_Variant,Variant} is set to `name`).
 
-    See the @ref FrameSet_Variant "Variant" attribute for more details.
+    See the @sphinxref{astshim-FrameSet_Variant,Variant} attribute for more details.
     See also @ref getVariant, @ref renameVariant and @ref mirrorVariants
 
     @param[in] map  A @ref Mapping which describes how to convert coordinates
@@ -237,18 +237,18 @@ public:
     }
 
     /**
-    Get @ref FrameSet_AllVariants "AllVariants": a list of all variant mappings
+    Get @sphinxref{astshim-FrameSet_AllVariants,AllVariants}: a list of all variant mappings
     stored with the current @ref Frame
     */
     std::string getAllVariants() const { return getC("AllVariants"); }
 
     /**
-    Get @ref FrameSet_Base "Base": index of base @ref Frame
+    Get @sphinxref{astshim-FrameSet_Base,Base}: index of base @ref Frame
     */
     int getBase() const { return getI("Base"); }
 
     /**
-    Get @ref FrameSet_Current "Current": index of current @ref Frame, starting from 1
+    Get @sphinxref{astshim-FrameSet_Current,Current}: index of current @ref Frame, starting from 1
     */
     int getCurrent() const { return getI("Current"); }
 
@@ -316,14 +316,14 @@ public:
     int getNFrame() const { return getI("NFrame"); }
 
     /**
-    @ref FrameSet_Variant "Variant": name of variant mapping in use by current Frame
+    @sphinxref{astshim-FrameSet_Variant,Variant}: name of variant mapping in use by current Frame
 
     See also @ref addVariant, @ref mirrorVariants and @ref renameVariant
     */
     std::string getVariant() const { return getC("Variant"); }
 
     /**
-    Indicates that all access to the @ref FrameSet_Variant "Variant"
+    Indicates that all access to the @sphinxref{astshim-FrameSet_Variant,Variant}
     attribute of the current @ref Frame should should be forwarded
     to some other nominated @ref Frame in the @ref FrameSet.
 
@@ -445,11 +445,11 @@ public:
     }
 
     /**
-    Rename the current @ref FrameSet_Variant "Variant" of the current @ref Mapping
+    Rename the current @sphinxref{astshim-FrameSet_Variant,Variant} of the current @ref Mapping
 
-    The @ref FrameSet_Variant "Variant" attribute is updated to `name`.
+    The @sphinxref{astshim-FrameSet_Variant,Variant} attribute is updated to `name`.
 
-    See the @ref FrameSet_Variant "Variant" attribute for more details.
+    See the @sphinxref{astshim-FrameSet_Variant,Variant} attribute for more details.
     See also @ref addVariant, @ref getVariant and @ref mirrorVariants.
 
     @param[in] name  The new name of the current variant Mapping.
@@ -466,12 +466,12 @@ public:
     }
 
     /**
-    Set @ref FrameSet_Base "Base": index of base @ref Frame
+    Set @sphinxref{astshim-FrameSet_Base,Base}: index of base @ref Frame
     */
     void setBase(int ind) { setI("Base", ind); }
 
     /**
-    Set @ref FrameSet_Current "Current": index of current @ref Frame, starting from 1
+    Set @sphinxref{astshim-FrameSet_Current,Current}: index of current @ref Frame, starting from 1
     */
     void setCurrent(int ind) { setI("Current", ind); }
 

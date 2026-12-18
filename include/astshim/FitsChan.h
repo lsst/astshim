@@ -95,7 +95,7 @@ contain zero or more 80-character "header cards" conforming to
 FITS conventions. Any sequence of FITS-conforming header cards
 may be stored, apart from the "END" card whose existence is
 merely implied.  The cards may be accessed in any order by using
-the @ref FitsChan's @ref FitsChan_Card "Card" attribute, which identifies a "current"
+the @ref FitsChan's @sphinxref{astshim-FitsChan_Card,Card} attribute, which identifies a "current"
 card, to which subsequent operations apply. Searches
 based on keyword may be performed (using @ref findFits), new
 cards may be inserted (@ref putFits, @ref putCards, @ref setFitsS and similar)
@@ -116,28 +116,28 @@ Tables are not yet supported, so the following AST functions are not wrapped as 
 @ref FitsChan has the following attributes, in addition to those
 provided by @ref Channel and @ref Object
 
-- @ref FitsChan_AllWarnings "AllWarnings": A list of the available conditions
-- @ref FitsChan_Card "Card": Index of current FITS card in a FitsChan
-- @ref FitsChan_CardComm "CardComm": The comment of the current FITS card in a FitsChan
-- @ref FitsChan_CardName "CardName": The keyword name of the current FITS card in a FitsChan
-- @ref FitsChan_CardType "CardType": The data type of the current FITS card in a FitsChan
-- @ref FitsChan_CarLin "CarLin": Ignore spherical rotations on CAR projections?
-- @ref FitsChan_CDMatrix "CDMatrix": Use a CD matrix instead of a PC matrix?
-- @ref FitsChan_Clean "Clean": Remove cards used whilst reading even if an error occurs?
-- @ref FitsChan_DefB1950 "DefB1950": Use FK4 B1950 as default equatorial coordinates?
-- @ref FitsChan_Encoding "Encoding": System for encoding Objects as FITS headers
-- @ref FitsChan_FitsAxisOrder "FitsAxisOrder": Sets the order of WCS axes within new FITS-WCS headers
-- @ref FitsChan_FitsDigits "FitsDigits": Digits of precision for floating-point FITS values
-- @ref FitsChan_FitsTol "FitsTol": Tolerance used for writing a FrameSet using a foreign encoding
-- @ref FitsChan_Iwc "Iwc": Add a Frame describing Intermediate World Coords?
-- @ref FitsChan_NCard "NCard": Number of FITS header cards in a FitsChan
-- @ref FitsChan_Nkey "Nkey": Number of unique keywords in a FitsChan
-- @ref FitsChan_SipOK "SipOK": Use Spitzer Space Telescope keywords to define distortion?
-- @ref FitsChan_SipReplace "SipReplace": Ignore inverse SIP coefficients (replacing them with
+- @sphinxref{astshim-FitsChan_AllWarnings,AllWarnings}: A list of the available conditions
+- @sphinxref{astshim-FitsChan_Card,Card}: Index of current FITS card in a FitsChan
+- @sphinxref{astshim-FitsChan_CardComm,CardComm}: The comment of the current FITS card in a FitsChan
+- @sphinxref{astshim-FitsChan_CardName,CardName}: The keyword name of the current FITS card in a FitsChan
+- @sphinxref{astshim-FitsChan_CardType,CardType}: The data type of the current FITS card in a FitsChan
+- @sphinxref{astshim-FitsChan_CarLin,CarLin}: Ignore spherical rotations on CAR projections?
+- @sphinxref{astshim-FitsChan_CDMatrix,CDMatrix}: Use a CD matrix instead of a PC matrix?
+- @sphinxref{astshim-FitsChan_Clean,Clean}: Remove cards used whilst reading even if an error occurs?
+- @sphinxref{astshim-FitsChan_DefB1950,DefB1950}: Use FK4 B1950 as default equatorial coordinates?
+- @sphinxref{astshim-FitsChan_Encoding,Encoding}: System for encoding Objects as FITS headers
+- @sphinxref{astshim-FitsChan_FitsAxisOrder,FitsAxisOrder}: Sets the order of WCS axes within new FITS-WCS headers
+- @sphinxref{astshim-FitsChan_FitsDigits,FitsDigits}: Digits of precision for floating-point FITS values
+- @sphinxref{astshim-FitsChan_FitsTol,FitsTol}: Tolerance used for writing a FrameSet using a foreign encoding
+- @sphinxref{astshim-FitsChan_Iwc,Iwc}: Add a Frame describing Intermediate World Coords?
+- @sphinxref{astshim-FitsChan_NCard,NCard}: Number of FITS header cards in a FitsChan
+- @sphinxref{astshim-FitsChan_Nkey,Nkey}: Number of unique keywords in a FitsChan
+- @sphinxref{astshim-FitsChan_SipOK,SipOK}: Use Spitzer Space Telescope keywords to define distortion?
+- @sphinxref{astshim-FitsChan_SipReplace,SipReplace}: Ignore inverse SIP coefficients (replacing them with
         fit coefficients or an iterative inverse)?
-- @ref FitsChan_TabOK "TabOK": Should the FITS "-TAB" algorithm be recognised?
-- @ref FitsChan_PolyTan "PolyTan": Use PVi_m keywords to define distorted TAN projection?
-- @ref FitsChan_Warnings "Warnings": Produces warnings about selected conditions
+- @sphinxref{astshim-FitsChan_TabOK,TabOK}: Should the FITS "-TAB" algorithm be recognised?
+- @sphinxref{astshim-FitsChan_PolyTan,PolyTan}: Use PVi_m keywords to define distorted TAN projection?
+- @sphinxref{astshim-FitsChan_Warnings,Warnings}: Produces warnings about selected conditions
 
 ### Notes
 
@@ -223,7 +223,7 @@ public:
     /**
     Delete the current FITS card.
 
-    The current card may be selected using the @ref FitsChan_Card "Card" attribute (if its index is known)
+    The current card may be selected using the @sphinxref{astshim-FitsChan_Card,Card} attribute (if its index is known)
     or by using `findFits` (if only the FITS keyword is known).
     After deletion, the following card becomes the current card.
     */
@@ -259,10 +259,10 @@ public:
     first call @ref clearCard.
 
     If the search is successful (i.e. a card is found which matches the template),
-    the contents of the card are returned and the @ref FitsChan_Card "Card" attribute is adjusted
+    the contents of the card are returned and the @sphinxref{astshim-FitsChan_Card,Card} attribute is adjusted
     to identify the card found (if `inc` false) or the one following it (if `inc` is true).
 
-    If the search is not successful, the @ref FitsChan_Card "Card" attribute is set to the "end-of-file".
+    If the search is not successful, the @sphinxref{astshim-FitsChan_Card,Card} attribute is set to the "end-of-file".
 
     @param[in] name  The keyword to be found. In the simplest case,
                     this should simply be the keyword name (the search is case
@@ -274,7 +274,7 @@ public:
                     find the next FITS card regardless of its keyword, you should
                     use the template "%f".
     @param[in] inc  If `false` (and the search is successful), the
-                    @ref FitsChan's @ref FitsChan_Card "Card" attribute will be set to the index of the card
+                    @ref FitsChan's @sphinxref{astshim-FitsChan_Card,Card} attribute will be set to the index of the card
                     that was found. If `true`, however, the `Card`
                     attribute will be incremented to identify the card which
                     follows the one found.
@@ -323,25 +323,25 @@ public:
 
     `auto foundvalue = fitschan.findFits("%f", true)`
 
-        Return the current FITS card and advance the @ref FitsChan_Card "Card" attribute
+        Return the current FITS card and advance the @sphinxref{astshim-FitsChan_Card,Card} attribute
         to the card that follows (the "%f" template matches any keyword).
 
-    `auto foundvalue = fitschan.findFits("BITPIX", false)
+    `auto foundvalue = fitschan.findFits("BITPIX", false)`
 
         Return the next FITS card with the "BITPIX" keyword
-        and leave the @ref FitsChan_Card "Card" attribute pointing to it.
+        and leave the @sphinxref{astshim-FitsChan_Card,Card} attribute pointing to it.
         You might wish to then call `setFitsI(...)` to modify its value.
 
     `auto foundvalue = fitscan.findFits("COMMENT", true)`
 
-        Return the next COMMENT card and advance the @ref FitsChan_Card "Card" attribute
+        Return the next COMMENT card and advance the @sphinxref{astshim-FitsChan_Card,Card} attribute
         to the card that follows.
 
     `auto foundvalue = fitschan.findFits("CRVAL%1d", true)`
 
         Return the next keyword of the form "CRVALi" (for example,
         any of the keywords "CRVAL1", "CRVAL2" or "CRVAL3" would be matched).
-        Advance the @ref FitsChan_Card "Card" attribute to the card that follows.
+        Advance the @sphinxref{astshim-FitsChan_Card,Card} attribute to the card that follows.
     */
     FoundValue<std::string> findFits(std::string const &name, bool inc);
 
@@ -475,114 +475,114 @@ public:
     std::vector<std::string> getAllCardNames();
 
     /**
-    Get @ref FitsChan_AllWarnings "AllWarnings": a space separated list of
-    all the conditions names recognized by the @ref FitsChan_Warnings "Warnings" attribute.
+    Get @sphinxref{astshim-FitsChan_AllWarnings,AllWarnings}: a space separated list of
+    all the conditions names recognized by the @sphinxref{astshim-FitsChan_Warnings,Warnings} attribute.
     */
     std::string getAllWarnings() const { return getC("AllWarnings"); }
 
     /**
-    Get @ref FitsChan_Card "Card": the index of the current card, where 1 is the first card.
+    Get @sphinxref{astshim-FitsChan_Card,Card}: the index of the current card, where 1 is the first card.
     */
     int getCard() const { return getI("Card"); }
 
     /**
-    Get @ref FitsChan_CardComm "CardComm": the comment of the current card
+    Get @sphinxref{astshim-FitsChan_CardComm,CardComm}: the comment of the current card
     */
     std::string getCardComm() const { return getC("CardComm"); }
 
     /**
-    Get @ref FitsChan_CardName "CardName": the keyword name of the current card
+    Get @sphinxref{astshim-FitsChan_CardName,CardName}: the keyword name of the current card
     */
     std::string getCardName() const { return getC("CardName"); }
 
     /**
-    Get @ref FitsChan_CardType "CardType": data type of the current FITS card
+    Get @sphinxref{astshim-FitsChan_CardType,CardType}: data type of the current FITS card
     */
     CardType getCardType() const { return static_cast<CardType>(getI("CardType")); }
 
     /**
-    Get @ref FitsChan_CarLin "CarLin": ignore spherical rotations on CAR projections?
+    Get @sphinxref{astshim-FitsChan_CarLin,CarLin}: ignore spherical rotations on CAR projections?
     */
     bool getCarLin() const { return getB("CarLin"); }
 
     /**
-    Get @ref FitsChan_CDMatrix "CDMatrix": use CDi_j keywords
+    Get @sphinxref{astshim-FitsChan_CDMatrix,CDMatrix}: use CDi_j keywords
     to represent pixel scaling, rotation, etc?
     */
     bool getCDMatrix() const { return getB("CDMatrix"); }
 
     /**
-    Get @ref FitsChan_Clean "Clean": remove cards used whilst reading even if an error occurs?
+    Get @sphinxref{astshim-FitsChan_Clean,Clean}: remove cards used whilst reading even if an error occurs?
     */
     bool getClean() const { return getB("Clean"); }
 
     /**
-    Get @ref FitsChan_DefB1950 "DefB1950": use FK4 B1950 as default equatorial coordinates?
+    Get @sphinxref{astshim-FitsChan_DefB1950,DefB1950}: use FK4 B1950 as default equatorial coordinates?
     */
     bool getDefB1950() const { return getB("DefB1950"); }
 
     /**
-    Get @ref FitsChan_Encoding "Encoding": the encoding system to use when AST
+    Get @sphinxref{astshim-FitsChan_Encoding,Encoding}: the encoding system to use when AST
     @ref Object "Objects" are stored as FITS header cards in a @ref FitsChan.
     */
     std::string getEncoding() const { return getC("Encoding"); }
 
     /**
-    Get @ref FitsChan_FitsAxisOrder "FitsAxisOrder": the order for the WCS axes in any new
+    Get @sphinxref{astshim-FitsChan_FitsAxisOrder,FitsAxisOrder}: the order for the WCS axes in any new
     FITS-WCS headers created using @ref Channel.write.
     */
     std::string getFitsAxisOrder() const { return getC("FitsAxisOrder"); }
 
     /**
-    Get @ref FitsChan_FitsDigits "FitsDigits": digits of precision
+    Get @sphinxref{astshim-FitsChan_FitsDigits,FitsDigits}: digits of precision
     for floating-point FITS values.
     */
     int getFitsDigits() const { return getI("FitsDigits"); }
 
     /**
-    Get @ref FitsChan_FitsTol "FitsTol": Tolerance used for writing a FrameSet using a foreign encoding
+    Get @sphinxref{astshim-FitsChan_FitsTol,FitsTol}: Tolerance used for writing a FrameSet using a foreign encoding
     */
     double getFitsTol() const { return getD("FitsTol"); }
 
     /**
-    Get @ref FitsChan_Iwc "Iwc": add a Frame describing Intermediate World Coords?
+    Get @sphinxref{astshim-FitsChan_Iwc,Iwc}: add a Frame describing Intermediate World Coords?
     */
     bool getIwc() const { return getB("Iwc"); }
 
     /**
-    Get @ref FitsChan_NCard "NCard": the number of cards
+    Get @sphinxref{astshim-FitsChan_NCard,NCard}: the number of cards
     */
     int getNCard() const { return getI("NCard"); }
 
     /**
-    Get @ref FitsChan_Nkey "Nkey": the number of *unique* keywords
+    Get @sphinxref{astshim-FitsChan_Nkey,Nkey}: the number of *unique* keywords
     */
     int getNKey() const { return getI("NKey"); }
 
     /**
-    Get @ref FitsChan_SipOK "SipOK": use Spitzer Space Telescope keywords to define distortion?
+    Get @sphinxref{astshim-FitsChan_SipOK,SipOK}: use Spitzer Space Telescope keywords to define distortion?
     */
     bool getSipOK() const { return getB("SipOK"); }
 
     /**
-    Get @ref FitsChan_SipReplace "SipReplace": ignore inverse SIP coefficients (replacing them with
+    Get @sphinxref{astshim-FitsChan_SipReplace,SipReplace}: ignore inverse SIP coefficients (replacing them with
     fit coefficients or an iterative inverse)?
     */
     bool getSipReplace() const { return getB("SipReplace"); }
 
     /**
-    Get @ref FitsChan_TabOK "TabOK": should the FITS "-TAB" algorithm be recognised?
+    Get @sphinxref{astshim-FitsChan_TabOK,TabOK}: should the FITS "-TAB" algorithm be recognised?
     */
     int getTabOK() const { return getI("TabOK"); }
 
     /**
-    Get @ref FitsChan_PolyTan "PolyTan": use `PVi_m` keywords to define
+    Get @sphinxref{astshim-FitsChan_PolyTan,PolyTan}: use `PVi_m` keywords to define
     distorted TAN projection?
     */
     int getPolyTan() const { return getI("PolyTan"); }
 
     /**
-    Get @ref FitsChan_Warnings "Warnings" attribute, which controls the issuing of warnings about
+    Get @sphinxref{astshim-FitsChan_Warnings,Warnings} attribute, which controls the issuing of warnings about
     selected conditions when an @ref Object or keyword is read from or written to a @ref FitsChan.
     */
     std::string getWarnings() const { return getC("Warnings"); }
@@ -636,7 +636,7 @@ public:
 
     ### Notes
 
-    - If the @ref FitsChan_Card "Card" attribute initially points at the "end-of-file"
+    - If the @sphinxref{astshim-FitsChan_Card,Card} attribute initially points at the "end-of-file"
         (i.e. exceeds the number of cards in the @ref FitsChan), then the new card
         is appended as the last card in the @ref FitsChan.
     - An error will result if the supplied string cannot be interpreted as a FITS header card.
@@ -689,7 +689,7 @@ public:
             is retained. Otherwise, no comment is stored with the card.
     @param[in] overwrite  if `true` the new card formed from the supplied keyword name,
             value and comment over-writes the current card, and the current card is incremented to refer
-            to the next card (see the @ref FitsChan_Card "Card" attribute).  If `false`, the new card is
+            to the next card (see the @sphinxref{astshim-FitsChan_Card,Card} attribute).  If `false`, the new card is
     inserted before the current card and the current card is left unchanged. In either case, if the current
     card on entry points to the "end-of-file", the new card is appended to the end of the list.
     */
@@ -711,7 +711,7 @@ public:
     @param[in] comment  Comment to associated with the keyword.
     @param[in] overwrite  if `true` the new card formed from the supplied keyword name,
             value and comment over-writes the current card, and the current card is incremented to refer
-            to the next card (see the @ref FitsChan_Card "Card" attribute).  If `false`, the new card is
+            to the next card (see the @sphinxref{astshim-FitsChan_Card,Card} attribute).  If `false`, the new card is
             inserted before the current card and the current card is left unchanged. In either
             case, if the current card on entry points to the "end-of-file", the new card
             is appended to the end of the list.
@@ -742,7 +742,7 @@ public:
             is retained. Otherwise, no comment is stored with the card.
     @param[in] overwrite  if `true` the new card formed from the supplied keyword name,
             value and comment over-writes the current card, and the current card is incremented to refer
-            to the next card (see the @ref FitsChan_Card "Card" attribute).  If `false`, the new card is
+            to the next card (see the @sphinxref{astshim-FitsChan_Card,Card} attribute).  If `false`, the new card is
             inserted before the current card and the current card is left unchanged. In either
             case, if the current card on entry points to the "end-of-file", the new card
             is appended to the end of the list.
@@ -772,7 +772,7 @@ public:
             is retained. Otherwise, no comment is stored with the card.
     @param[in] overwrite  if `true` the new card formed from the supplied keyword name,
             value and comment over-writes the current card, and the current card is incremented to refer
-            to the next card (see the @ref FitsChan_Card "Card" attribute).  If `false`, the new card is
+            to the next card (see the @sphinxref{astshim-FitsChan_Card,Card} attribute).  If `false`, the new card is
             inserted before the current card and the current card is left unchanged. In either
             case, if the current card on entry points to the "end-of-file", the new card
             is appended to the end of the list.
@@ -802,7 +802,7 @@ public:
             is retained. Otherwise, no comment is stored with the card.
     @param[in] overwrite  if `true` the new card formed from the supplied keyword name,
             value and comment over-writes the current card, and the current card is incremented to refer
-            to the next card (see the @ref FitsChan_Card "Card" attribute).  If `false`, the new card is
+            to the next card (see the @sphinxref{astshim-FitsChan_Card,Card} attribute).  If `false`, the new card is
             inserted before the current card and the current card is left unchanged. In either
             case, if the current card on entry points to the "end-of-file", the new card
             is appended to the end of the list.
@@ -832,7 +832,7 @@ public:
             is retained. Otherwise, no comment is stored with the card.
     @param[in] overwrite  if `true` the new card formed from the supplied keyword name,
             value and comment over-writes the current card, and the current card is incremented to refer
-            to the next card (see the @ref FitsChan_Card "Card" attribute).  If `false`, the new card is
+            to the next card (see the @sphinxref{astshim-FitsChan_Card,Card} attribute).  If `false`, the new card is
             inserted before the current card and the current card is left unchanged. In either
             case, if the current card on entry points to the "end-of-file", the new card
             is appended to the end of the list.
@@ -862,7 +862,7 @@ public:
             is retained. Otherwise, no comment is stored with the card.
     @param[in] overwrite  if `true` the new card formed from the supplied keyword name,
             value and comment over-writes the current card, and the current card is incremented to refer
-            to the next card (see the @ref FitsChan_Card "Card" attribute).  If `false`, the new card is
+            to the next card (see the @sphinxref{astshim-FitsChan_Card,Card} attribute).  If `false`, the new card is
             inserted before the current card and the current card is left unchanged. In either
             case, if the current card on entry points to the "end-of-file", the new card
             is appended to the end of the list.
@@ -899,7 +899,7 @@ public:
             is retained. Otherwise, no comment is stored with the card.
     @param[in] overwrite  if `true` the new card formed from the supplied keyword name,
             value and comment over-writes the current card, and the current card is incremented to refer
-            to the next card (see the @ref FitsChan_Card "Card" attribute).  If `false`, the new card is
+            to the next card (see the @sphinxref{astshim-FitsChan_Card,Card} attribute).  If `false`, the new card is
             inserted before the current card and the current card is left unchanged. In either
             case, if the current card on entry points to the "end-of-file", the new card
             is appended to the end of the list.
@@ -918,78 +918,78 @@ public:
     }
 
     /**
-    Set @ref FitsChan_CarLin "CarLin": ignore spherical rotations on CAR projections?
+    Set @sphinxref{astshim-FitsChan_CarLin,CarLin}: ignore spherical rotations on CAR projections?
     */
     void setCarLin(bool cdMatrix) { setB("CarLin", cdMatrix); }
 
     /**
-    Get @ref FitsChan_CDMatrix "CDMatrix": Use CDi_j keywords to represent pixel scaling,
+    Get @sphinxref{astshim-FitsChan_CDMatrix,CDMatrix}: Use CDi_j keywords to represent pixel scaling,
     rotation, etc?
     */
     void setCDMatrix(bool cdMatrix) { setB("CDMatrix", cdMatrix); }
 
     /**
-    Set @ref FitsChan_Clean "Clean": remove cards used whilst reading even if an error occurs?
+    Set @sphinxref{astshim-FitsChan_Clean,Clean}: remove cards used whilst reading even if an error occurs?
     */
     void setClean(bool clean) { setB("Clean", clean); }
 
     /**
-    Set @ref FitsChan_DefB1950 "DefB1950": use FK4 B1950 as default equatorial coordinates?
+    Set @sphinxref{astshim-FitsChan_DefB1950,DefB1950}: use FK4 B1950 as default equatorial coordinates?
     */
     void setDefB1950(bool defB1950) { setB("DefB1950", defB1950); }
 
     /**
-    Set @ref FitsChan_Encoding "Encoding": the encoding system to use when AST
+    Set @sphinxref{astshim-FitsChan_Encoding,Encoding}: the encoding system to use when AST
     @ref Object "Objects" are stored as FITS header cards in a @ref FitsChan.
     */
     void setEncoding(std::string const &encoding) { setC("Encoding", encoding); }
 
     /**
-    Set @ref FitsChan_FitsAxisOrder "FitsAxisOrder": the order for the WCS axes in any new
+    Set @sphinxref{astshim-FitsChan_FitsAxisOrder,FitsAxisOrder}: the order for the WCS axes in any new
     FITS-WCS headers created using @ref Channel.write.
     */
     void setFitsAxisOrder(std::string const &order) { setC("FitsAxisOrder", order); }
 
     /**
-    Set @ref FitsChan_FitsDigits "FitsDigits": digits of precision
+    Set @sphinxref{astshim-FitsChan_FitsDigits,FitsDigits}: digits of precision
     for floating-point FITS values
     */
     void setFitsDigits(int digits) { setI("FitsDigits", digits); }
 
     /**
-    Set @ref FitsChan_FitsTol "FitsTol": Tolerance used for writing a FrameSet using a foreign encoding
+    Set @sphinxref{astshim-FitsChan_FitsTol,FitsTol}: Tolerance used for writing a FrameSet using a foreign encoding
     */
     void setFitsTol(double tol) { return setD("FitsTol", tol); }
 
     /**
-    Set @ref FitsChan_Iwc "Iwc": add a Frame describing Intermediate World Coords?
+    Set @sphinxref{astshim-FitsChan_Iwc,Iwc}: add a Frame describing Intermediate World Coords?
     */
     void setIwc(bool iwcs) { setB("Iwc", iwcs); }
 
     /**
-    Set @ref FitsChan_SipOK "SipOK": use Spitzer Space Telescope keywords to define distortion?
+    Set @sphinxref{astshim-FitsChan_SipOK,SipOK}: use Spitzer Space Telescope keywords to define distortion?
     */
     void setSipOK(bool sipOK) { setB("SipOK", sipOK); }
 
     /**
-    Set @ref FitsChan_SipReplace "SipReplace": ignore inverse SIP coefficients (replacing them with
+    Set @sphinxref{astshim-FitsChan_SipReplace,SipReplace}: ignore inverse SIP coefficients (replacing them with
     fit coefficients or an iterative inverse)?
     */
     void setSipReplace(bool replace) { setB("SipReplace", replace); }
 
     /**
-    Set @ref FitsChan_TabOK "TabOK": should the FITS "-TAB" algorithm be recognised?
+    Set @sphinxref{astshim-FitsChan_TabOK,TabOK}: should the FITS "-TAB" algorithm be recognised?
     */
     void setTabOK(int tabOK) { setI("TabOK", tabOK); }
 
     /**
-    Set @ref FitsChan_PolyTan "PolyTan": use `PVi_m` keywords
+    Set @sphinxref{astshim-FitsChan_PolyTan,PolyTan}: use `PVi_m` keywords
     to define distorted TAN projection?
     */
     void setPolyTan(int polytan) { setI("PolyTan", polytan); }
 
     /**
-    Set @ref FitsChan_Warnings "Warnings" attribute, which controls the issuing of warnings about
+    Set @sphinxref{astshim-FitsChan_Warnings,Warnings} attribute, which controls the issuing of warnings about
     selected conditions when an @ref Object or keyword is read from or written to a @ref FitsChan.
     */
     void setWarnings(std::string const &warnings) { setC("Warnings", warnings); }
@@ -1031,7 +1031,7 @@ public:
     void clearCard() { clear("Card"); }
 
     /**
-    Set @ref FitsChan_Card "Card": the index of the current card, where 1 is the first card.
+    Set @sphinxref{astshim-FitsChan_Card,Card}: the index of the current card, where 1 is the first card.
     */
     void setCard(int ind) { setI("Card", ind); }
 

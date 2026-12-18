@@ -50,12 +50,12 @@ Note that a channel cannot be deep-copied because the contained stream cannot be
 
 @ref Channel provides the following attributes, in addition to those provided by @ref Object
 
-- @ref Channel_Comment "Comment": Include textual comments in output?
-- @ref Channel_Full "Full": Set level of output detail.
-- @ref Channel_Indent "Indent": Indentation increment between objects.
-- @ref Channel_ReportLevel "ReportLevel": Selects the level of error reporting
-- @ref Channel_Skip "Skip": Skip irrelevant data?
-- @ref Channel_Strict "Strict": Generate errors instead of warnings?
+- @sphinxref{astshim-Channel_Comment,Comment}: Include textual comments in output?
+- @sphinxref{astshim-Channel_Full,Full}: Set level of output detail.
+- @sphinxref{astshim-Channel_Indent,Indent}: Indentation increment between objects.
+- @sphinxref{astshim-Channel_ReportLevel,ReportLevel}: Selects the level of error reporting
+- @sphinxref{astshim-Channel_Skip,Skip}: Skip irrelevant data?
+- @sphinxref{astshim-Channel_Strict,Strict}: Generate errors instead of warnings?
 */
 class Channel : public Object {
     friend class Object;
@@ -86,38 +86,38 @@ public:
                 "Channel cannot be deep copied because its contained stream cannot be deep copied");
     }
 
-    /// Get @ref Channel_Comment "Comment": include textual comments in output?
+    /// Get @sphinxref{astshim-Channel_Comment,Comment}: include textual comments in output?
     bool getComment() const { return getB("Comment"); }
 
-    /// Get @ref Channel_Full "Full": level of output detail; one of -1: minimum, 0: normal, 1: verbose.
+    /// Get @sphinxref{astshim-Channel_Full,Full}: level of output detail; one of -1: minimum, 0: normal, 1: verbose.
     int getFull() const { return getI("Full"); }
 
-    /// Get @ref Channel_Indent "Indent": indentation increment between objects.
+    /// Get @sphinxref{astshim-Channel_Indent,Indent}: indentation increment between objects.
     int getIndent() const { return getB("Indent"); }
 
-    /// Get @ref Channel_ReportLevel "ReportLevel": report level.
+    /// Get @sphinxref{astshim-Channel_ReportLevel,ReportLevel}: report level.
     int getReportLevel() const { return getI("ReportLevel"); }
 
-    /// Get @ref Channel_Skip "Skip": skip irrelevant data on input?
+    /// Get @sphinxref{astshim-Channel_Skip,Skip}: skip irrelevant data on input?
     bool getSkip() const { return getB("Skip"); }
 
-    /// Get @ref Channel_Strict "Strict": generate errors instead of warnings?
+    /// Get @sphinxref{astshim-Channel_Strict,Strict}: generate errors instead of warnings?
     bool getStrict() const { return getB("Strict"); }
 
     /// Read an object from a channel.
     std::shared_ptr<Object> read();
 
-    /// Set @ref Channel_Comment "Comment": include textual comments in output?
+    /// Set @sphinxref{astshim-Channel_Comment,Comment}: include textual comments in output?
     void setComment(bool skip) { setB("Comment", skip); }
 
-    /// Set @ref Channel_Full "Full": level of output detail; one of -1: minimum, 0: normal, 1: verbose.
+    /// Set @sphinxref{astshim-Channel_Full,Full}: level of output detail; one of -1: minimum, 0: normal, 1: verbose.
     void setFull(int full) { setI("Full", full); }
 
-    /// Set @ref Channel_Indent "Indent": indentation increment between objects.
+    /// Set @sphinxref{astshim-Channel_Indent,Indent}: indentation increment between objects.
     void setIndent(int indent) { setI("Indent", indent); }
 
     /**
-    Set @ref Channel_ReportLevel "ReportLevel": report level; an integer in the range [0, 3]
+    Set @sphinxref{astshim-Channel_ReportLevel,ReportLevel}: report level; an integer in the range [0, 3]
     where 0 is the most verbose.
 
     @throws std::invalid_argument if level is not in range [0, 3]
@@ -131,10 +131,10 @@ public:
         setI("ReportLevel", level);
     }
 
-    /// Set @ref Channel_Skip "Skip": skip irrelevant data on input?
+    /// Set @sphinxref{astshim-Channel_Skip,Skip}: skip irrelevant data on input?
     void setSkip(bool skip) { setB("Skip", skip); }
 
-    /// Set @ref Channel_Strict "Strict": generate errors instead of warnings?
+    /// Set @sphinxref{astshim-Channel_Strict,Strict}: generate errors instead of warnings?
     void setStrict(bool strict) { setB("Strict", strict); }
 
     /**

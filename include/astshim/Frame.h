@@ -126,33 +126,33 @@ In addition to those provided by @ref Mapping and @ref Object,
 Frame provides the following attributes, where `axis` is
 an axis number, starting from 1 and `(axis)` may be omitted
 if the Frame has only one axis:
-- @ref Frame_ActiveUnit "ActiveUnit": pay attention to units when one @ref Frame
+- @sphinxref{astshim-Frame_ActiveUnit,ActiveUnit}: pay attention to units when one @ref Frame
     is used to match another? (Note: not a true attribute, but close).
-- @ref Frame_AlignSystem "AlignSystem": Coordinate system used to align Frames
-- @ref Frame_Bottom "Bottom(axis)": Lowest axis value to display
-- @ref Frame_Digits "Digits/Digits(axis)`: Number of digits of precision
-- @ref Frame_Direction "Direction(axis)": Display axis in conventional direction?
-- @ref Frame_Domain "Domain": Coordinate system domain
-- @ref Frame_Dut1 "Dut1": Difference between the UT1 and UTC timescale (sec)
-- @ref Frame_Epoch "Epoch": Epoch of observation
-- @ref Frame_Format "Format(axis)": Format specification for axis values
-- @ref Frame_InternalUnit "InternalUnit(axis)": Physical units for unformated axis values
-- @ref Frame_Label "Label(axis)": Axis label
-- @ref Frame_MatchEnd "MatchEnd": Match trailing axes?
-- @ref Frame_MaxAxes "MaxAxes": Maximum number of axes a frame found by @ref findFrame may have.
-- @ref Frame_MinAxes "MinAxes": Minimum number of axes a frame found by @ref findFrame may have.
-- @ref Frame_NAxes "NAxes": Number of Frame axes
-- @ref Frame_NormUnit "NormUnit(axis)": Normalised physical units for formatted axis values
-- @ref Frame_ObsAlt "ObsAlt": Geodetic altitude of observer (m)
-- @ref Frame_ObsLat "ObsLat": Geodetic latitude of observer
-- @ref Frame_ObsLon "ObsLon": Geodetic longitude of observer
-- @ref Frame_Permute "Permute": Allow axis permutation when used as a template?
-- @ref Frame_PreserveAxes "PreserveAxes": Preserve axes?
-- @ref Frame_Symbol "Symbol(axis)": Axis symbol
-- @ref Frame_System "System": Coordinate system used to describe positions within the domain
-- @ref Frame_Title "Title: Frame title
-- @ref Frame_Top "Top(axis)": Highest axis value to display
-- @ref Frame_Unit "Unit(axis)": Physical units for formatted axis values
+- @sphinxref{astshim-Frame_AlignSystem,AlignSystem}: Coordinate system used to align Frames
+- @sphinxref{astshim-Frame_Bottom,Bottom(axis)}: Lowest axis value to display
+- @sphinxref{astshim-Frame_Digits,Digits/Digits(axis)}: Number of digits of precision
+- @sphinxref{astshim-Frame_Direction,Direction(axis)}: Display axis in conventional direction?
+- @sphinxref{astshim-Frame_Domain,Domain}: Coordinate system domain
+- @sphinxref{astshim-Frame_Dut1,Dut1}: Difference between the UT1 and UTC timescale (sec)
+- @sphinxref{astshim-Frame_Epoch,Epoch}: Epoch of observation
+- @sphinxref{astshim-Frame_Format,Format(axis)}: Format specification for axis values
+- @sphinxref{astshim-Frame_InternalUnit,InternalUnit(axis)}: Physical units for unformated axis values
+- @sphinxref{astshim-Frame_Label,Label(axis)}: Axis label
+- @sphinxref{astshim-Frame_MatchEnd,MatchEnd}: Match trailing axes?
+- @sphinxref{astshim-Frame_MaxAxes,MaxAxes}: Maximum number of axes a frame found by @ref findFrame may have.
+- @sphinxref{astshim-Frame_MinAxes,MinAxes}: Minimum number of axes a frame found by @ref findFrame may have.
+- @sphinxref{astshim-Frame_NAxes,NAxes}: Number of Frame axes
+- @sphinxref{astshim-Frame_NormUnit,NormUnit(axis)}: Normalised physical units for formatted axis values
+- @sphinxref{astshim-Frame_ObsAlt,ObsAlt}: Geodetic altitude of observer (m)
+- @sphinxref{astshim-Frame_ObsLat,ObsLat}: Geodetic latitude of observer
+- @sphinxref{astshim-Frame_ObsLon,ObsLon}: Geodetic longitude of observer
+- @sphinxref{astshim-Frame_Permute,Permute}: Allow axis permutation when used as a template?
+- @sphinxref{astshim-Frame_PreserveAxes,PreserveAxes}: Preserve axes?
+- @sphinxref{astshim-Frame_Symbol,Symbol(axis)}: Axis symbol
+- @sphinxref{astshim-Frame_System,System}: Coordinate system used to describe positions within the domain
+- @sphinxref{astshim-Frame_Title,Title}: Frame title
+- @sphinxref{astshim-Frame_Top,Top(axis)}: Highest axis value to display
+- @sphinxref{astshim-Frame_Unit,Unit(axis)}: Physical units for formatted axis values
 */
 class Frame : public Mapping {
     friend class Object;
@@ -289,11 +289,11 @@ public:
 
     ### Applicability
 
-    - @ref DSBSpecFrame
+    - @sphinxref{astshim-DSBSpecFrame,DSBSpecFrame}
 
         If the AlignSideBand attribute is non-zero, alignment occurs in the
         upper sideband expressed within the spectral system and standard of
-        rest given by attributes @ref Frame_AlignSystem "AlignSystem" and `AlignStdOfRest`. If
+        rest given by attributes @sphinxref{astshim-Frame_AlignSystem,AlignSystem} and `AlignStdOfRest`. If
         `AlignSideBand` is zero, the two DSBSpecFrames are aligned as if
         they were simple SpecFrames (i.e. the SideBand is ignored).
 
@@ -362,12 +362,12 @@ public:
     - @ref SpecFrame
 
         Alignment occurs within the spectral system and standard of rest
-        given by attributes @ref Frame_AlignSystem "AlignSystem" and `AlignStdOfRest`.
+        given by attributes @sphinxref{astshim-Frame_AlignSystem,AlignSystem} and `AlignStdOfRest`.
 
     - @ref TimeFrame
 
         Alignment occurs within the time system and time scale given by
-        attributes @ref Frame_AlignSystem "AlignSystem" and `AlignTimeScale`.
+        attributes @sphinxref{astshim-Frame_AlignSystem,AlignSystem} and `AlignTimeScale`.
 
     ### Examples
 
@@ -408,7 +408,7 @@ public:
         The returned "cvt" @ref FrameSet describes the conversion.
 
         The Base attributes of the two @ref FrameSet
-        will be set by `ref convert to indicate which of their Frames was
+        will be set by @ref convert to indicate which of their Frames was
         used for the intermediate coordinate system. This means that
         you can subsequently determine which coordinate system was
         used by enquiring the Domain attribute of either base Frame.
@@ -760,8 +760,8 @@ public:
     the BASE frame of the template may be changed. No other kind of frame will be altered.
     - The Mapping represented by the returned @ref FrameSet results in
     alignment taking place in the coordinate system specified by the
-    @ref Frame_AlignSystem "AlignSystem" attribute of the "template" Frame. See the description
-    of the @ref Frame_AlignSystem "AlignSystem" for further details.
+    @sphinxref{astshim-Frame_AlignSystem,AlignSystem} attribute of the "template" Frame. See the description
+    of the @sphinxref{astshim-Frame_AlignSystem,AlignSystem} for further details.
     - Beware of setting the `Domain` attribute of the template and then
     using a "domainlist" string which does not include the template's domain
     (or a blank field). If you do so, no coordinate system will be found.
@@ -786,7 +786,7 @@ public:
     }
 
     /**
-    Get @ref Frame_ActiveUnit "ActiveUnit": pay attention to units when one @ref Frame
+    Get @sphinxref{astshim-Frame_ActiveUnit,ActiveUnit}: pay attention to units when one @ref Frame
     is used to match another?
     */
     bool getActiveUnit() const {
@@ -796,139 +796,139 @@ public:
     }
 
     /**
-    Get @ref Frame_AlignSystem "AlignSystem": the coordinate system used
+    Get @sphinxref{astshim-Frame_AlignSystem,AlignSystem}: the coordinate system used
     by @ref convert and @ref findFrame to align Frames
     */
     std::string getAlignSystem() const { return getC("AlignSystem"); }
 
     /**
-    Get @ref Frame_Bottom "Bottom" for one axis: the lowest axis value to display
+    Get @sphinxref{astshim-Frame_Bottom,Bottom} for one axis: the lowest axis value to display
     */
     double getBottom(int axis) const { return getD(detail::formatAxisAttr("Bottom", axis)); }
 
     /**
-    Get @ref Frame_Digits "Digits": the default used if no specific value specified for an axis
+    Get @sphinxref{astshim-Frame_Digits,Digits}: the default used if no specific value specified for an axis
     */
     int getDigits() const { return getI("Digits"); }
 
     /**
-    Get @ref Frame_Digits "Digits" for one axis
+    Get @sphinxref{astshim-Frame_Digits,Digits} for one axis
     */
     int getDigits(int axis) const { return getI(detail::formatAxisAttr("Digits", axis)); }
 
     /**
-    Get @ref Frame_Direction "Direction" for one axis: display axis in conventional direction?
+    Get @sphinxref{astshim-Frame_Direction,Direction} for one axis: display axis in conventional direction?
     */
     bool getDirection(int axis) const { return getB(detail::formatAxisAttr("Direction", axis)); }
 
     /**
-    Get @ref Frame_Domain "Domain": coordinate system domain
+    Get @sphinxref{astshim-Frame_Domain,Domain}: coordinate system domain
     */
     std::string getDomain() const { return getC("Domain"); }
 
     /**
-    Get @ref Frame_Dut1 "Dut1": difference between the UT1 and UTC timescale (sec)
+    Get @sphinxref{astshim-Frame_Dut1,Dut1}: difference between the UT1 and UTC timescale (sec)
     */
     double getDut1() const { return getD("Dut1"); }
 
     /**
-    Get @ref Frame_Epoch "Epoch": Epoch of observation
+    Get @sphinxref{astshim-Frame_Epoch,Epoch}: Epoch of observation
     */
     double getEpoch() const { return getD("Epoch"); }
 
     /**
-    Get @ref Frame_Format "Format" for one axis: format specification for axis values.
+    Get @sphinxref{astshim-Frame_Format,Format} for one axis: format specification for axis values.
     */
     std::string getFormat(int axis) const { return getC(detail::formatAxisAttr("Format", axis)); }
 
     /**
-    Get @ref Frame_InternalUnit "InternalUnit(axis)" read-only attribute for one axis:
+    Get @sphinxref{astshim-Frame_InternalUnit,InternalUnit(axis)} read-only attribute for one axis:
     physical units for unformated axis values.
     */
     std::string getInternalUnit(int axis) const { return getC(detail::formatAxisAttr("InternalUnit", axis)); }
 
     /**
-    Get @ref Frame_Label "Label(axis)" for one axis: axis label.
+    Get @sphinxref{astshim-Frame_Label,Label(axis)} for one axis: axis label.
     */
     std::string getLabel(int axis) const { return getC(detail::formatAxisAttr("Label", axis)); }
 
     /**
-    Get @ref Frame_MatchEnd "MatchEnd": match trailing axes?
+    Get @sphinxref{astshim-Frame_MatchEnd,MatchEnd}: match trailing axes?
     */
     bool getMatchEnd() const { return getB("MatchEnd"); }
 
     /**
-    Get @ref Frame_MaxAxes "MaxAxes": the maximum axes a frame
+    Get @sphinxref{astshim-Frame_MaxAxes,MaxAxes}: the maximum axes a frame
     found by @ref findFrame may have.
     */
     int getMaxAxes() const { return getI("MaxAxes"); }
 
     /**
-    Get @ref Frame_MinAxes "MinAxes": the maximum axes a frame
+    Get @sphinxref{astshim-Frame_MinAxes,MinAxes}: the maximum axes a frame
     found by @ref findFrame may have.
     */
     int getMinAxes() const { return getI("MinAxes"); }
 
     /**
-    Get @ref Frame_NAxes "NAxes": the number of axes in the frame
+    Get @sphinxref{astshim-Frame_NAxes,NAxes}: the number of axes in the frame
     (i.e. the number of dimensions of the coordinate space which the Frame describes).
     */
     int getNAxes() const { return getI("NAxes"); }
 
     /**
-    Get @ref Frame_NormUnit "NormUnit(axis)" read-only attribute for one frame:
+    Get @sphinxref{astshim-Frame_NormUnit,NormUnit(axis)} read-only attribute for one frame:
     normalised physical units for formatted axis values
     */
     std::string getNormUnit(int axis) const { return getC(detail::formatAxisAttr("NormUnit", axis)); }
 
     /**
-    Get @ref Frame_ObsAlt "ObsAlt": Geodetic altitude of observer (m).
+    Get @sphinxref{astshim-Frame_ObsAlt,ObsAlt}: Geodetic altitude of observer (m).
     */
     double getObsAlt() const { return getD("ObsAlt"); }
 
     /**
-    Get @ref Frame_ObsLat "ObsLat": Geodetic latitude of observer.
+    Get @sphinxref{astshim-Frame_ObsLat,ObsLat}: Geodetic latitude of observer.
     */
     std::string getObsLat() const { return getC("ObsLat"); }
 
     /**
-    Get @ref Frame_ObsLon "ObsLon": Geodetic longitude of observer.
+    Get @sphinxref{astshim-Frame_ObsLon,ObsLon}: Geodetic longitude of observer.
     */
     std::string getObsLon() const { return getC("ObsLon"); }
 
     /**
-    Get @ref Frame_Permute "Permute": allow axis permutation when used as a template?
+    Get @sphinxref{astshim-Frame_Permute,Permute}: allow axis permutation when used as a template?
     */
     bool getPermute() const { return getB("Permute"); }
 
     /**
-    Get @ref Frame_PreserveAxes "PreserveAxes": preserve axes?
+    Get @sphinxref{astshim-Frame_PreserveAxes,PreserveAxes}: preserve axes?
     */
     bool getPreserveAxes() const { return getB("PreserveAxes"); }
 
     /**
-    Get @ref Frame_Symbol "Symbol(axis)" for one axis: axis symbol.
+    Get @sphinxref{astshim-Frame_Symbol,Symbol(axis)} for one axis: axis symbol.
     */
     std::string getSymbol(int axis) const { return getC(detail::formatAxisAttr("Symbol", axis)); }
 
     /**
-    Get @ref Frame_System "System": coordinate system used to describe
+    Get @sphinxref{astshim-Frame_System,System}: coordinate system used to describe
     positions within the domain.
     */
     std::string getSystem() const { return getC("System"); }
 
     /**
-    Get @ref Frame_Title "Title": frame title.
+    Get @sphinxref{astshim-Frame_Title,Title}: frame title.
     */
     std::string getTitle() const { return getC("Title"); }
 
     /**
-    Get @ref Frame_Top "Top": the highest axis value to display
+    Get @sphinxref{astshim-Frame_Top,Top}: the highest axis value to display
     */
     double getTop(int axis) const { return getD(detail::formatAxisAttr("Top", axis)); }
 
     /**
-    Get @ref Frame_Unit "Unit(axis)" for one axis: physical units for formatted axis values.
+    Get @sphinxref{astshim-Frame_Unit,Unit(axis)} for one axis: physical units for formatted axis values.
     */
     std::string getUnit(int axis) const { return getC(detail::formatAxisAttr("Unit", axis)); }
 
@@ -1197,99 +1197,99 @@ public:
                           std::vector<double> const &point3) const;
 
     /**
-    Set @ref Frame_AlignSystem "AlignSystem": the coordinate system used
+    Set @sphinxref{astshim-Frame_AlignSystem,AlignSystem}: the coordinate system used
     by @ref convert and @ref findFrame to align Frames
     */
     void setAlignSystem(std::string const &system) { setC("AlignSystem", system); }
 
     /**
-    Set @ref Frame_Bottom "Bottom": the lowest axis value to display
+    Set @sphinxref{astshim-Frame_Bottom,Bottom}: the lowest axis value to display
     */
     void setBottom(int axis, double bottom) { setD(detail::formatAxisAttr("Bottom", axis), bottom); }
 
     /**
-    Set @ref Frame_Digits "Digits" for all axes: number of digits of precision.
+    Set @sphinxref{astshim-Frame_Digits,Digits} for all axes: number of digits of precision.
     */
     void setDigits(int digits) { setI("Digits", digits); }
 
     /**
-    Set @ref Frame_Digits "Digits" for one axis: number of digits of precision.
+    Set @sphinxref{astshim-Frame_Digits,Digits} for one axis: number of digits of precision.
     */
     void setDigits(int axis, int digits) { setD(detail::formatAxisAttr("Digits", axis), digits); }
 
     /**
-    Set @ref Frame_Direction "Direction" for one axis: display axis in conventional direction?
+    Set @sphinxref{astshim-Frame_Direction,Direction} for one axis: display axis in conventional direction?
     */
     void setDirection(bool direction, int axis) {
         setB(detail::formatAxisAttr("Direction", axis), direction);
     }
 
     /**
-    Set @ref Frame_Domain "Domain": coordinate system domain
+    Set @sphinxref{astshim-Frame_Domain,Domain}: coordinate system domain
     */
     virtual void setDomain(std::string const &domain) { setC("Domain", domain); }
 
     /**
-    Set @ref Frame_Dut1 "Dut1": difference between the UT1 and UTC timescale (sec)
+    Set @sphinxref{astshim-Frame_Dut1,Dut1}: difference between the UT1 and UTC timescale (sec)
     */
     void setDut1(double dut1) { setD("Dut1", dut1); }
 
     /**
-    Set @ref Frame_Epoch "Epoch": Epoch of observation as a double (years)
+    Set @sphinxref{astshim-Frame_Epoch,Epoch}: Epoch of observation as a double (years)
     */
     void setEpoch(double epoch) { setD("Epoch", epoch); }
 
     /**
-    Set @ref Frame_Epoch "Epoch": Epoch of observation as a string
+    Set @sphinxref{astshim-Frame_Epoch,Epoch}: Epoch of observation as a string
     */
     void setEpoch(std::string const &epoch) { setC("Epoch", epoch); }
 
     /**
-    Set @ref Frame_Format "Format" for one axis: format specification for axis values.
+    Set @sphinxref{astshim-Frame_Format,Format} for one axis: format specification for axis values.
     */
     void setFormat(int axis, std::string const &format) {
         setC(detail::formatAxisAttr("Format", axis), format);
     }
 
     /**
-    Set @ref Frame_Label "Label(axis)" for one axis: axis label.
+    Set @sphinxref{astshim-Frame_Label,Label(axis)} for one axis: axis label.
     */
     void setLabel(int axis, std::string const &label) { setC(detail::formatAxisAttr("Label", axis), label); }
 
     /**
-    Set @ref Frame_MatchEnd "MatchEnd": match trailing axes?
+    Set @sphinxref{astshim-Frame_MatchEnd,MatchEnd}: match trailing axes?
     */
     void setMatchEnd(bool match) { setB("MatchEnd", match); }
 
     /**
-    Get @ref Frame_MaxAxes "MaxAxes": the maximum number of axes
+    Get @sphinxref{astshim-Frame_MaxAxes,MaxAxes}: the maximum number of axes
     a frame found by @ref findFrame may have.
     */
     void setMaxAxes(int maxAxes) { setI("MaxAxes", maxAxes); }
 
     /**
-    Get @ref Frame_MinAxes "MinAxes": the minimum number of axes
+    Get @sphinxref{astshim-Frame_MinAxes,MinAxes}: the minimum number of axes
     a frame found by @ref findFrame may have.
     */
     void setMinAxes(int minAxes) { setI("MinAxes", minAxes); }
 
     /**
-    Set @ref Frame_ObsAlt "ObsAlt": Geodetic altitude of observer (m).
+    Set @sphinxref{astshim-Frame_ObsAlt,ObsAlt}: Geodetic altitude of observer (m).
     */
     void setObsAlt(double alt) { setD("ObsAlt", alt); }
 
     /**
-    Set @ref Frame_ObsLat "ObsLat": frame title.
+    Set @sphinxref{astshim-Frame_ObsLat,ObsLat}: frame title.
     */
     void setObsLat(std::string const &lat) { setC("ObsLat", lat); }
 
     /**
-    Set @ref Frame_ObsLon "ObsLon": Geodetic longitude of observer.
+    Set @sphinxref{astshim-Frame_ObsLon,ObsLon}: Geodetic longitude of observer.
     */
     void setObsLon(std::string const &lon) { setC("ObsLon", lon); }
 
     /**
-    Set @ref Frame_ActiveUnit "ActiveUnit": pay attention to units when one @ref Frame
+    Set @sphinxref{astshim-Frame_ActiveUnit,ActiveUnit}: pay attention to units when one @ref Frame
     is used to match another?
     */
     void setActiveUnit(bool enable) {
@@ -1298,40 +1298,40 @@ public:
     }
 
     /**
-    Set @ref Frame_Permute "Permute": allow axis permutation when used as a template?
+    Set @sphinxref{astshim-Frame_Permute,Permute}: allow axis permutation when used as a template?
     */
     void setPermute(bool permute) { setB("Permute", permute); }
 
     /**
-    Set @ref Frame_PreserveAxes "PreserveAxes": preserve axes?
+    Set @sphinxref{astshim-Frame_PreserveAxes,PreserveAxes}: preserve axes?
     */
     void setPreserveAxes(bool preserve) { setB("PreserveAxes", preserve); }
 
     /**
-    Set @ref Frame_Symbol "Symbol(axis)" for one axis: axis symbol.
+    Set @sphinxref{astshim-Frame_Symbol,Symbol(axis)} for one axis: axis symbol.
     */
     void setSymbol(int axis, std::string const &symbol) {
         setC(detail::formatAxisAttr("Symbol", axis), symbol);
     }
 
     /**
-    Set @ref Frame_System "System": coordinate system used to describe
+    Set @sphinxref{astshim-Frame_System,System}: coordinate system used to describe
     positions within the domain.
     */
     void setSystem(std::string const &system) { setC("System", system); }
 
     /**
-    Set @ref Frame_Title "Title": frame title.
+    Set @sphinxref{astshim-Frame_Title,Title}: frame title.
     */
     void setTitle(std::string const &title) { setC("Title", title); }
 
     /**
-    Set @ref Frame_Top "Top" for one axis: the highest axis value to display
+    Set @sphinxref{astshim-Frame_Top,Top} for one axis: the highest axis value to display
     */
     void setTop(int axis, double top) { setD(detail::formatAxisAttr("Top", axis), top); }
 
     /**
-    Set @ref Frame_Unit "Unit(axis)" for one axis: physical units for formatted axis values.
+    Set @sphinxref{astshim-Frame_Unit,Unit(axis)} for one axis: physical units for formatted axis values.
     */
     void setUnit(int axis, std::string const &unit) { setC(detail::formatAxisAttr("Unit", axis), unit); }
 

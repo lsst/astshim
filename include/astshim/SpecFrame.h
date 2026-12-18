@@ -50,22 +50,22 @@ rather than absolute spectral values.
 In addition to those attributes common to all Frames, every
 @ref SpecFrame also has the following attributes:
 
-- @ref SpecFrame_AlignSpecOffset "AlignSpecOffset":
+- @sphinxref{astshim-SpecFrame_AlignSpecOffset,AlignSpecOffset}:
     align @ref SpecFrame "SpecFrames" using the offset coordinate system?
-- @ref SpecFrame_AlignStdOfRest "AlignStdOfRest":
+- @sphinxref{astshim-SpecFrame_AlignStdOfRest,AlignStdOfRest}:
     standard of rest in which to align @ref SpecFrame "SpecFrames".
-- @ref SpecFrame_RefDec "RefDec": declination of the source (FK5 J2000, "dd:mm:ss.s").
-- @ref SpecFrame_RefRA "RefRA": right ascension of the source (FK5 J2000, "hh:mm:ss.s").
-- @ref SpecFrame_RestFreq "RestFreq": rest frequency.
-- @ref SpecFrame_SourceSys "SourceSys": source velocity spectral system.
-- @ref SpecFrame_SourceVel "SourceVel": source velocity.
-- @ref SpecFrame_SourceVRF "SourceVRF": source velocity rest frame.
-- @ref SpecFrame_SpecOrigin "SpecOrigin": the zero point for @ref SpecFrame axis values.
-- @ref SpecFrame_StdOfRest "StdOfRest": standard of rest.
+- @sphinxref{astshim-SpecFrame_RefDec,RefDec}: declination of the source (FK5 J2000, "dd:mm:ss.s").
+- @sphinxref{astshim-SpecFrame_RefRA,RefRA}: right ascension of the source (FK5 J2000, "hh:mm:ss.s").
+- @sphinxref{astshim-SpecFrame_RestFreq,RestFreq}: rest frequency.
+- @sphinxref{astshim-SpecFrame_SourceSys,SourceSys}: source velocity spectral system.
+- @sphinxref{astshim-SpecFrame_SourceVel,SourceVel}: source velocity.
+- @sphinxref{astshim-SpecFrame_SourceVRF,SourceVRF}: source velocity rest frame.
+- @sphinxref{astshim-SpecFrame_SpecOrigin,SpecOrigin}: the zero point for @ref SpecFrame axis values.
+- @sphinxref{astshim-SpecFrame_StdOfRest,StdOfRest}: standard of rest.
 
 Several of the Frame attributes inherited by the @ref SpecFrame class
-refer to a specific axis of the @ref Frame (for instance @ref Frame_Unit "Unit(axis)",
-@ref Frame_Label "Label(axis)", etc). Since a @ref SpecFrame is strictly one-dimensional,
+refer to a specific axis of the @ref Frame (for instance @sphinxref{astshim-Frame_Unit,Unit(axis)},
+@sphinxref{astshim-Frame_Label,Label(axis)}, etc). Since a @ref SpecFrame is strictly one-dimensional,
 it allows these attributes to be specified without an axis index.
 So for instance, "Unit" is allowed in place of "Unit(1)".
 
@@ -87,8 +87,8 @@ So for instance, "Unit" is allowed in place of "Unit(1)".
       Create a @ref SpecFrame describing a apparent radial velocity ("VELO") axis
       with rest frequency 1.0E15 Hz (about 3000 Angstroms), measured
       in the kinematic Local Standard of Rest ("LSRK"). Since the
-      source position has not been specified (using attributes @ref SpecFrame_RefRA "RefRA" and
-      @ref SpecFrame_RefDec "RefDec"), it will only be possible to align this @ref SpecFrame with
+      source position has not been specified (using attributes @sphinxref{astshim-SpecFrame_RefRA,RefRA} and
+      @sphinxref{astshim-SpecFrame_RefDec,RefDec}), it will only be possible to align this @ref SpecFrame with
       other @ref SpecFrame "SpecFrames" which are also measured in the LSRK standard of
       rest.
 
@@ -98,7 +98,7 @@ So for instance, "Unit" is allowed in place of "Unit(1)".
 supplying @ref SpecFrame "SpecFrames" to @ref Frame.convert)
 account will be taken of the nature of the spectral coordinate systems
 they represent, together with any qualifying rest frequency, standard
-of rest, epoch values, etc. The @ref Frame_AlignSystem "AlignSystem"
+of rest, epoch values, etc. The @sphinxref{astshim-Frame_AlignSystem,AlignSystem}
 and SpecFrame_AlignStdOfRest "AlignStdOfRest" attributes will also be taken into account.
 The results will therefore fully reflect the relationship between positions measured in the two
 systems. In addition, any difference in the Unit attributes of the two
@@ -130,26 +130,26 @@ public:
     }
 
     /**
-    Get @ref SpecFrame_AlignSpecOffset "AlignSpecOffset":
+    Get @sphinxref{astshim-SpecFrame_AlignSpecOffset,AlignSpecOffset}:
     align @ref SpecFrame "SpecFrames" using the offset coordinate system?
     */
     bool getAlignSpecOffset() const { return getB("AlignSpecOffset"); }
 
     /**
-    Get @ref SpecFrame_AlignStdOfRest "AlignStdOfRest":
+    Get @sphinxref{astshim-SpecFrame_AlignStdOfRest,AlignStdOfRest}:
     standard of rest in which to align @ref SpecFrame "SpecFrames".
     */
     std::string getAlignStdOfRest() const { return getC("AlignStdOfRest"); }
 
-    /// Get @ref SpecFrame_RefDec "RefDec": declination of the source (FK5 J2000, "dd:mm:ss.s").
+    /// Get @sphinxref{astshim-SpecFrame_RefDec,RefDec}: declination of the source (FK5 J2000, "dd:mm:ss.s").
     std::string getRefDec() const { return getC("RefDec"); }
 
-    /// Get @ref SpecFrame_RefRA "RefRA": right ascension of the source (FK5 J2000, "hh:mm:ss.s").
+    /// Get @sphinxref{astshim-SpecFrame_RefRA,RefRA}: right ascension of the source (FK5 J2000, "hh:mm:ss.s").
     std::string getRefRA() const { return getC("RefRA"); }
 
     /**
-    Get the reference position (specified by @ref SpecFrame_RefRA "RefRA"
-    and @ref SpecFrame_RefDec "RefDec") converted to
+    Get the reference position (specified by @sphinxref{astshim-SpecFrame_RefRA,RefRA}
+    and @sphinxref{astshim-SpecFrame_RefDec,RefDec}) converted to
     the celestial coordinate system represented by a supplied @ref SkyFrame.
 
     @param[in] frm  @ref SkyFrame which defines the required celestial coordinate system.
@@ -165,8 +165,8 @@ public:
     }
 
     /**
-    Return the reference position (specified by @ref SpecFrame_RefRA "RefRA"
-    and @ref SpecFrame_RefDec "RefDec") as FK5 J2000 RA, Dec (radians).
+    Return the reference position (specified by @sphinxref{astshim-SpecFrame_RefRA,RefRA}
+    and @sphinxref{astshim-SpecFrame_RefDec,RefDec}) as FK5 J2000 RA, Dec (radians).
     */
     std::vector<double> getRefPos() const {
         std::vector<double> ret(2);
@@ -177,47 +177,47 @@ public:
         return ret;
     }
 
-    /// Get @ref SpecFrame_RestFreq "RestFreq": rest frequency (GHz).
+    /// Get @sphinxref{astshim-SpecFrame_RestFreq,RestFreq}: rest frequency (GHz).
     double getRestFreq() const { return getD("RestFreq"); }
 
-    /// Get @ref SpecFrame_SourceSys "SourceSys": source velocity spectral system.
+    /// Get @sphinxref{astshim-SpecFrame_SourceSys,SourceSys}: source velocity spectral system.
     std::string getSourceSys() const { return getC("SourceSys"); }
 
     /**
-    Get @ref SpecFrame_SourceVel "SourceVel": source velocity
-    (in the system specified by @ref SpecFrame_SourceSys "SourceSys").
+    Get @sphinxref{astshim-SpecFrame_SourceVel,SourceVel}: source velocity
+    (in the system specified by @sphinxref{astshim-SpecFrame_SourceSys,SourceSys}).
     */
     double getSourceVel() const { return getD("SourceVel"); }
 
-    /// Get @ref SpecFrame_SourceVRF "SourceVRF": source velocity rest frame.
+    /// Get @sphinxref{astshim-SpecFrame_SourceVRF,SourceVRF}: source velocity rest frame.
     std::string getSourceVRF() const { return getC("SourceVRF"); }
 
-    /// Get @ref SpecFrame_SpecOrigin "SpecOrigin": the zero point for @ref SpecFrame axis values.
+    /// Get @sphinxref{astshim-SpecFrame_SpecOrigin,SpecOrigin}: the zero point for @ref SpecFrame axis values.
     double getSpecOrigin() const { return getD("SpecOrigin"); }
 
-    /// Get @ref SpecFrame_StdOfRest "StdOfRest": standard of rest.
+    /// Get @sphinxref{astshim-SpecFrame_StdOfRest,StdOfRest}: standard of rest.
     std::string getStdOfRest() const { return getC("StdOfRest"); }
 
     /**
-    Set @ref SpecFrame_AlignSpecOffset "AlignSpecOffset":
+    Set @sphinxref{astshim-SpecFrame_AlignSpecOffset,AlignSpecOffset}:
     align @ref SpecFrame "SpecFrames" using the offset coordinate system?
     */
     void setAlignSpecOffset(bool align) { setB("AlignSpecOffset", align); }
 
     /**
-    Set @ref SpecFrame_AlignStdOfRest "AlignStdOfRest":
+    Set @sphinxref{astshim-SpecFrame_AlignStdOfRest,AlignStdOfRest}:
     standard of rest in which to align @ref SpecFrame "SpecFrames".
     */
     void setAlignStdOfRest(std::string const &stdOfRest) { setC("AlignStdOfRest", stdOfRest); }
 
-    /// Set @ref SpecFrame_RefDec "RefDec": declination of the source (FK5 J2000, "dd:mm:ss.s").
+    /// Set @sphinxref{astshim-SpecFrame_RefDec,RefDec}: declination of the source (FK5 J2000, "dd:mm:ss.s").
     void setRefDec(std::string const &refDec) { setC("RefDec", refDec); }
 
-    /// Set @ref SpecFrame_RefRA "RefRA": right ascension of the source (FK5 J2000, "hh:mm:ss.s").
+    /// Set @sphinxref{astshim-SpecFrame_RefRA,RefRA}: right ascension of the source (FK5 J2000, "hh:mm:ss.s").
     void setRefRA(std::string const &refRA) { setC("RefRA", refRA); }
 
     /**
-    Set the reference position (@ref SpecFrame_RefRA "RefRA" and @ref SpecFrame_RefDec "RefDec")
+    Set the reference position (@sphinxref{astshim-SpecFrame_RefRA,RefRA} and @sphinxref{astshim-SpecFrame_RefDec,RefDec})
     using axis values (in radians) supplied within the celestial coordinate system
     represented by a supplied @ref SkyFrame.
 
@@ -234,7 +234,7 @@ public:
     }
 
     /**
-    Set the reference position (@ref SpecFrame_RefRA "RefRA" and @ref SpecFrame_RefDec "RefDec")
+    Set the reference position (@sphinxref{astshim-SpecFrame_RefRA,RefRA} and @sphinxref{astshim-SpecFrame_RefDec,RefDec})
     from FK5 J2000 RA and Dec (radians).
 
     @param[in] ra  FK5 J2000 RA (radians).
@@ -246,28 +246,28 @@ public:
         assertOK();
     }
 
-    /// Set @ref SpecFrame_RestFreq "RestFreq": rest frequency in GHz.
+    /// Set @sphinxref{astshim-SpecFrame_RestFreq,RestFreq}: rest frequency in GHz.
     void setRestFreq(double freq) { setD("RestFreq", freq); }
 
-    /// Set @ref SpecFrame_RestFreq "RestFreq": rest frequency in user-specified units.
+    /// Set @sphinxref{astshim-SpecFrame_RestFreq,RestFreq}: rest frequency in user-specified units.
     void setRestFreq(std::string const &freq) { setC("RestFreq", freq); }
 
-    /// Set @ref SpecFrame_SourceSys "SourceSys": source velocity spectral system.
+    /// Set @sphinxref{astshim-SpecFrame_SourceSys,SourceSys}: source velocity spectral system.
     void setSourceSys(std::string const &system) { setC("SourceSys", system); }
 
     /**
-    Set @ref SpecFrame_SourceVel "SourceVel": source velocity
-    (in the system specified by @ref SpecFrame_SourceSys "SourceSys").
+    Set @sphinxref{astshim-SpecFrame_SourceVel,SourceVel}: source velocity
+    (in the system specified by @sphinxref{astshim-SpecFrame_SourceSys,SourceSys}).
     */
     void setSourceVel(double vel) { setD("SourceVel", vel); }
 
-    /// Set @ref SpecFrame_SourceVRF "SourceVRF": source velocity @ref SpecFrame_StandardsOfRest "rest frame".
+    /// Set @sphinxref{astshim-SpecFrame_SourceVRF,SourceVRF}: source velocity @sphinxref{astshim-SpecFrame_StandardsOfRest,rest frame}.
     void setSourceVRF(std::string const &vrf) { setC("SourceVRF", vrf); }
 
-    /// Set @ref SpecFrame_SpecOrigin "SpecOrigin": the zero point for @ref SpecFrame axis values.
+    /// Set @sphinxref{astshim-SpecFrame_SpecOrigin,SpecOrigin}: the zero point for @ref SpecFrame axis values.
     void setSpecOrigin(double origin) { setD("SpecOrigin", origin); }
 
-    /// Set @ref SpecFrame_StdOfRest "StdOfRest": @ref SpecFrame_StandardsOfRest "standard of rest".
+    /// Set @sphinxref{astshim-SpecFrame_StdOfRest,StdOfRest}: @sphinxref{astshim-SpecFrame_StandardsOfRest,standard of rest}.
     void setStdOfRest(std::string const &stdOfRest) { setC("StdOfRest", stdOfRest); }
 
 protected:
