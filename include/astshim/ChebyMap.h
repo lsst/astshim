@@ -104,9 +104,9 @@ public:
     The two sets of coefficients are independent of each other: the inverse transform
     need not undo the forward transform.
 
-    @param[in] coeff_f  A @ref ChebyMap_CoefficientMatrices "matrix of coefficients" describing the
+    @param[in] coeff_f  A matrix of coefficients (see "Coefficient matrices" below) describing the
         forward transformation. If `coeff_f` is empty then no forward transformation is provided.
-    @param[in] coeff_i  A  @ref ChebyMap_CoefficientMatrices "matrix of coefficients" describing the
+    @param[in] coeff_i  A matrix of coefficients (see "Coefficient matrices" below) describing the
         inverse transformation. If `coeff_i` is empty then no inverse transformation is provided,
         unless you specify suitable options to request an iterative inverse; see the
         @ref ChebyMap(ConstArray2D const &, int, std::vector<double> const &,
@@ -126,8 +126,7 @@ public:
     @throws std::invalid_argument if the inverse transform is specified (coeff_i is not empty)
         and lbnd_i or ubnd_i do not have nout elements.
 
-    @anchor ChebyMap_CoefficientMatrices Coefficient Matrices
-                                         --------------------
+    ### Coefficient matrices
 
     The coefficients describing a forward transformation are specified as 2-dimensional ndarray,
     with one row per coefficient. Each row contains the following consecutive `(2 + nin)` values:
@@ -171,7 +170,8 @@ public:
     If the polynomial is invertible and you want an inverse can you call polyTran to fit one
     (at this time the iterative inverse offered by PolyMap is not available for ChebyMap).
 
-    @param[in] coeff_f  A `(2 + nin) x ncoeff_f` @ref ChebyMap_CoefficientMatrices "matrix of coefficients"
+    @param[in] coeff_f  A `(2 + nin) x ncoeff_f` matrix of coefficients
+        (see "Coefficient matrices" in the other constructor)
         describing the forward transformation.
     @param[in] nout  Number of output coordinates.
     @param[in] lbnd_f  Lower bounds for input data; one element per input axis

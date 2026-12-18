@@ -57,7 +57,7 @@ field diameters of 2.4 and 42 degrees respectively).
 In addition to those attributes provided by @ref Mapping and @ref Object,
 @ref PcdMap has the following attributes:
 
-- @anchor PcdMap_Disco `Disco`: pincushion/barrel distortion coefficient.
+- `Disco`: pincushion/barrel distortion coefficient.
 
     The pincushion/barrel distortion coefficient.
     For pincushion distortion, the value should be positive.
@@ -67,7 +67,7 @@ In addition to those attributes provided by @ref Mapping and @ref Object,
     Note that the forward transformation of a PcdMap applies the distortion
     specified by this attribute and the inverse transformation removes this distortion.
 
-- @anchor PcdMap_PcdCen `PcdCen(axis)`: Centre coordinates of pincushion/barrel distortion.
+- `PcdCen(axis)`: Centre coordinates of pincushion/barrel distortion.
 
 */
 class PcdMap : public Mapping {
@@ -98,13 +98,13 @@ public:
     /// Return a deep copy of this object.
     std::shared_ptr<PcdMap> copy() const { return std::static_pointer_cast<PcdMap>(copyPolymorphic()); }
 
-    /// Get @ref PcdMap_Disco "Disco": pincushion/barrel distortion coefficient
+    /// Get `Disco`: pincushion/barrel distortion coefficient
     double getDisco() const { return getD("Disco"); };
 
-    /// Get @ref PcdMap_PcdCen `PcdCen(axis)` for one axis: centre coordinates of pincushion/barrel distortion
+    /// Get `PcdCen(axis)` for one axis: centre coordinates of pincushion/barrel distortion
     double getPcdCen(int axis) const { return getD(detail::formatAxisAttr("PcdCen", axis)); }
 
-    /// Get @ref PcdMap_PcdCen `PcdCen` for both axes: centre coordinates of pincushion/barrel distortion
+    /// Get `PcdCen` for both axes: centre coordinates of pincushion/barrel distortion
     std::vector<double> getPcdCen() const {
         std::vector<double> ctr;
         for (auto axis = 1; axis < 3; ++axis) {

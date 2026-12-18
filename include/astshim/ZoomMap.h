@@ -40,7 +40,7 @@ The inverse transformation is performed by dividing by this scale factor.
 In addition to those attributes provided by @ref Mapping and @ref Object,
 @ref ZoomMap has the following attributes:
 
-- @anchor ZoomMap_Zoom `Zoom`: scale factor.
+- `Zoom`: scale factor.
 */
 class ZoomMap : public Mapping {
     friend class Object;
@@ -74,7 +74,7 @@ public:
     /// Return a deep copy of this object.
     std::shared_ptr<ZoomMap> copy() const { return std::static_pointer_cast<ZoomMap>(copyPolymorphic()); }
 
-    /// Get @ref ZoomMap_Zoom "Zoom": scale factor
+    /// Get `Zoom`: scale factor
     double getZoom() const { return getF("Zoom"); }
 
 protected:

@@ -56,9 +56,9 @@ public:
     The two sets of coefficients are independent of each other: the inverse transform
     need not undo the forward transform.
 
-    @param[in] coeff_f  A @ref PolyMap_CoefficientMatrices "matrix of coefficients" describing the
+    @param[in] coeff_f  A matrix of coefficients (see "Coefficient matrices" below) describing the
         forward transformation. If `coeff_f` is empty then no forward transformation is provided.
-    @param[in] coeff_i  A @ref PolyMap_CoefficientMatrices "matrix of coefficients" describing the
+    @param[in] coeff_i  A matrix of coefficients (see "Coefficient matrices" below) describing the
         inverse transformation. If coeff_i is empty then no inverse transformation is provided,
         unless you specify suitable options to request an iterative inverse; see the
         @ref PolyMap(ConstArray2D const &, int, std::string const &) "other constructor"
@@ -67,7 +67,7 @@ public:
 
     @throws std::invalid_argument if neither transform is specified (coeff_f and coeff_i are both empty)
 
-    @anchor PolyMap_CoefficientMatrices Coefficient Matrices
+    ### Coefficient matrices
 
     The coefficients describing a forward transformation are specified as 2-dimensional ndarray,
     with one row per coefficient. Each row contains the following consecutive `(2 + nin)` values:
@@ -113,7 +113,8 @@ public:
         that is valid over a specified range.
     - The polyTran inverse is more efficient to compute.
 
-    @param[in] coeff_f  A `(2 + nin) x ncoeff_f` @ref PolyMap_CoefficientMatrices "matrix of coefficients"
+    @param[in] coeff_f  A `(2 + nin) x ncoeff_f` matrix of coefficients
+        (see "Coefficient matrices" in the other constructor)
         describing the forward transformation. If `coeff_f` is empty then no forward transformation
         is provided.
     @param[in] nout  Number of output coordinates.

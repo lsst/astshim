@@ -96,12 +96,12 @@ public:
     }
 
     /**
-    Get @ref Table_NColumn "NColumn": The number of columns currently in the Table
+    Get `NColumn`: The number of columns currently in the Table
     */
     int getNColumn() const { return Object::getI("NColumn"); }
 
     /**
-    Get @ref Table_NRow "NRow": The number of rows currently in the Table
+    Get `NRow`: The number of rows currently in the Table
     */
     int getNRow() const { return Object::getI("NRow"); }
 
