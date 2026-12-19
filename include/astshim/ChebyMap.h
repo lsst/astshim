@@ -109,8 +109,8 @@ public:
     @param[in] coeff_i  A matrix of coefficients (see "Coefficient matrices" below) describing the
         inverse transformation. If `coeff_i` is empty then no inverse transformation is provided,
         unless you specify suitable options to request an iterative inverse; see the
-        @ref ChebyMap(ConstArray2D const &, int, std::vector<double> const &,
-        std::string const &) "other constructor" for details.
+        @ref ChebyMap(ConstArray2D const &, int, std::vector<double> const &, std::vector<double> const &, std::string const &) "other constructor"
+        for details.
     @param[in] lbnd_f  Lower bounds for input data; one element per input axis
     @param[in] ubnd_f  Upper bounds for input data; one element per input axis
     @param[in] lbnd_i  Lower bounds for output data; one element per output axis

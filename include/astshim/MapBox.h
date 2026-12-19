@@ -61,7 +61,7 @@ public:
         or 0 for all remaining output coordinate axes (in which case
         the field of the same name will be set to the number of outputs)
 
-    @return A @ref MapBox containing the computed outputs and a copy of the inputs.
+    The MapBox contains the computed outputs and a copy of the inputs.
 
     @throws std::invalid_argument if minOutCoord is not in the range [1, getNOut()]
         or maxOutCoord is neither 0 nor in the range [minOutCoord, getNOut()].

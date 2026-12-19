@@ -69,7 +69,6 @@ public:
     @param[in] start  The input coordinate value which corresponds to the first lookup table entry.
     @param[in] inc  The lookup table spacing (the increment in input coordinate value between successive
                     lookup table entries). This value may be positive or negative, but must not be zero.
-    @param[in] options   Comma-separated list of attribute assignments.
     @param[in] options  Comma-separated list of attribute assignments.
     */
     explicit LutMap(std::vector<double> const &lut, double start, double inc, std::string const &options = "")
