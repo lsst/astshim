@@ -239,6 +239,13 @@ class TestFrame(MappingTestCase):
         frame.activeUnit = True
         self.assertTrue(frame.activeUnit)
 
+    def test_FrameNormLength(self):
+        """Test that norm requires one value for each axis"""
+        frame = ast.Frame(2)
+        for value in ([], [1.0], [1.0, 2.0, 3.0]):
+            with self.assertRaises(ValueError):
+                frame.norm(value)
+
 
 if __name__ == "__main__":
     unittest.main()
