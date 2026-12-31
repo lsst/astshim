@@ -108,6 +108,14 @@ that saves error messages to a buffer.
 void assertOK(AstObject *rawPtr1 = nullptr, AstObject *rawPtr2 = nullptr);
 
 /**
+Clear AST's error status and discard the message, if there is an error
+
+This is for destructors and deleters, which can't throw: an error that stays set
+would be reported by the next, unrelated call of assertOK.
+*/
+void clearError() noexcept;
+
+/**
 Control whether graphical escape sequences are included in strings.
 
 The `Plot` class defines a set of escape sequences which can be

@@ -55,6 +55,13 @@ class TestChannel(MappingTestCase):
         sinkData2 = ss.getSinkData()
         self.assertEqual(sinkData1, sinkData2)
 
+    def test_ChannelIndent(self):
+        """Test that indent is the number of spaces"""
+        channel = ast.Channel(ast.StringStream())
+        self.assertEqual(channel.indent, 3)
+        channel.indent = 5
+        self.assertEqual(channel.indent, 5)
+
 
 if __name__ == "__main__":
     unittest.main()

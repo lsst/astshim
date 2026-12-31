@@ -222,6 +222,29 @@ class TestKeyMap(ObjectTestCase):
         keyMap.append("fkey", 98.6)
         assert_allclose(keyMap.getF("fkey"), [-32.1, 3.012, 98.6])
 
+    def test_KeyMapComments(self):
+        """Test that comments are kept for scalars and vectors of all types"""
+        keyMap = ast.KeyMap()
+        keyMap.putD("dkey", [1.0, 2.0], "about dkey")
+        keyMap.putC("ckey", ["one", "two"], "about ckey")
+        keyMap.putA("akey", [ast.UnitMap(1), ast.ZoomMap(2, 1.3)], "about akey")
+        text = keyMap.show()
+        for key in ("dkey", "ckey", "akey"):
+            self.assertIn(f"about {key}", text)
+
+    def test_KeyMapObjectCount(self):
+        """Test that a KeyMap frees the objects that it holds"""
+        unitMap = ast.UnitMap(3)
+        initial = unitMap.getNObject()
+        keyMap = ast.KeyMap()
+        keyMap.putA("scalar", unitMap)
+        keyMap.putA("vector", [unitMap, unitMap])
+        keyMap.append("vector", unitMap)
+        keyMap.replace("vector", 0, unitMap)
+        self.assertEqual(unitMap.getNObject(), initial + 4)
+        del keyMap
+        self.assertEqual(unitMap.getNObject(), initial)
+
 
 if __name__ == "__main__":
     unittest.main()

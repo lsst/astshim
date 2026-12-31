@@ -1043,6 +1043,7 @@ public:
         by using this function to normalise them, followed by appropriate formatting (using astFormat).
     */
     PointD norm(PointD value) const {
+        assertPointLength(value, "value");
         astNorm(getRawPtr(), value.data());
         assertOK();
         detail::astBadToNan(value);

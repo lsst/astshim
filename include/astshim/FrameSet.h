@@ -157,7 +157,7 @@ public:
 
     @param[in] frame  @ref Frame whose axes are to be appended to each @ref Frame in this FrameSet.
     */
-    void addAxes(Frame const &frame) {
+    virtual void addAxes(Frame const &frame) {
         astAddFrame(getRawPtr(), AST__ALLFRAMES, nullptr, frame.getRawPtr());
         assertOK();
     }

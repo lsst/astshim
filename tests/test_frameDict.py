@@ -386,6 +386,27 @@ class TestFrameDict(MappingTestCase):
         self.assertEqual(frameDict.getFrame(frameDict.CURRENT).domain, "NEWFRAME2")
         self.assertEqual(frameDict.getAllDomains(), {"NEWFRAME1", "NEWFRAME2"})
 
+    def test_FrameDictOptions(self):
+        """Test that both constructors with frames use the options"""
+        self.assertEqual(ast.FrameDict(self.frame1, "Ident=one").ident, "one")
+        frameDict = ast.FrameDict(self.frame1, self.zoomMap, self.frame2, "Ident=two")
+        self.assertEqual(frameDict.ident, "two")
+
+    def test_FrameDictAddAxes(self):
+        """Test that the domains are up to date after axes were added"""
+        frameDict = ast.FrameDict(self.frame1, self.zoomMap, self.frame2)
+        frameDict.addAxes(ast.Frame(1, "Domain=EXTRA"))
+        domains = [frameDict.getFrame(i).domain for i in (1, 2)]
+        self.assertEqual(domains, ["FRAME1-EXTRA", "FRAME2-EXTRA"])
+        self.assertEqual(frameDict.getAllDomains(), set(domains))
+        self.assertEqual([frameDict.getIndex(domain) for domain in domains], [1, 2])
+
+    def test_FrameDictHasDomainCase(self):
+        """Test that hasDomain ignores case, as getIndex does"""
+        frameDict = ast.FrameDict(self.frame1)
+        self.assertEqual(frameDict.getIndex("frame1"), 1)
+        self.assertTrue(frameDict.hasDomain("frame1"))
+
 
 if __name__ == "__main__":
     unittest.main()

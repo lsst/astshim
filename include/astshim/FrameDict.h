@@ -96,7 +96,7 @@ public:
     */
     explicit FrameDict(Frame const &baseFrame, Mapping const &mapping, Frame const &currentFrame,
                        std::string const &options = "")
-            : FrameSet(baseFrame, mapping, currentFrame) {
+            : FrameSet(baseFrame, mapping, currentFrame, options) {
         _domainIndexDict = _makeNewDict(*this);
     }
 
@@ -129,6 +129,16 @@ public:
     contains a Frame with that domain
     */
     void addFrame(int iframe, Mapping const &map, Frame const &frame) override;
+
+    /**
+    Add the axes of a frame to every frame, as FrameSet.addAxes does
+
+    The added axes change the domains of the frames, unless a domain was set explicitly
+    for a compound frame.
+
+    @param[in] frame  Frame whose axes are to be appended to each frame of this FrameDict.
+    */
+    void addAxes(Frame const &frame) override;
 
     /**
     Variant of @ref addFrame(int, Mapping const &, Frame const &) "addFrame(int, ...)"
@@ -198,7 +208,9 @@ public:
     /**
     Return True if a frame in this FrameDict has the specified domain
     */
-    bool hasDomain(std::string const &domain) const { return _domainIndexDict.count(domain) > 0; }
+    bool hasDomain(std::string const &domain) const {
+        return _domainIndexDict.count(detail::stringToUpper(domain)) > 0;
+    }
 
     using FrameSet::mirrorVariants;
 

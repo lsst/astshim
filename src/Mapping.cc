@@ -134,10 +134,15 @@ void Mapping::_tranGrid(PointI const &lbnd, PointI const &ubnd, double tol, int 
     detail::assertEqual(ubnd.size(), "ubnd.size", static_cast<std::size_t>(nFromAxes), "from coords");
     detail::assertEqual(to.getSize<1>(), "to.size[1]", static_cast<std::size_t>(nToAxes), "to coords");
     int const nPts = to.getSize<0>();
+    // AST returns all points of the first axis, then all points of the second axis, and so on.
+    Array2D byAxis = ndarray::allocate(nToAxes, nPts);
+    // astTranGrid does not set the elements beyond the last point of the grid.
+    byAxis.deep() = std::numeric_limits<double>::quiet_NaN();
     astTranGrid(getRawPtr(), nFromAxes, lbnd.data(), ubnd.data(), tol, maxpix, static_cast<int>(doForward),
-                nToAxes, nPts, to.getData());
+                nToAxes, nPts, byAxis.getData());
     assertOK();
-    detail::astBadToNan(to);
+    detail::astBadToNan(byAxis);
+    to.deep() = byAxis.transpose();
 }
 
 // Explicit instantiations

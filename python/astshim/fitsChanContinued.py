@@ -25,7 +25,7 @@ def _calc_card_pos(self, index):
     nCards = len(self)
     if index < 0:
         index = nCards + index
-    elif abs(index) > nCards:
+    if index < 0 or index > nCards:
         # We allow index of one higher to indicate append
         raise IndexError(f"Index {index} exceeds size of FitsChan ({nCards})")
 
@@ -203,10 +203,11 @@ def getitem(self, name):
             # We are only interested in the first matching card
             result = self.findFits(name, False)
             if not result.found:
-                raise KeyError(f"{name}'")
+                raise KeyError(f"'{name}'")
 
             this_name, value = _get_current_card_value(self)
-            if this_name != name:
+            # The search ignores the case of the name.
+            if this_name.upper() != name.upper():
                 raise RuntimeError(f"Internal inconsistency in get: {this_name} != {name}")
 
         finally:
@@ -291,12 +292,13 @@ def setitem(self, name, value):
         # astropy and PropertyList think the key should be undefined.
         if value is None:
             self.setFitsU(name, overwrite=True)
+        elif isinstance(value, bool):
+            # A bool is also an int, so it has to be tested first.
+            self.setFitsL(name, value, overwrite=True)
         elif isinstance(value, int):
             self.setFitsI(name, value, overwrite=True)
         elif isinstance(value, float):
             self.setFitsF(name, value, overwrite=True)
-        elif isinstance(value, bool):
-            self.setFitsL(name, value, overwrite=True)
         else:
             # Force to string.
             self.setFitsS(name, str(value), overwrite=True)

@@ -93,7 +93,7 @@ public:
     int getFull() const { return getI("Full"); }
 
     /// Get @ref Channel_Indent "Indent": indentation increment between objects.
-    int getIndent() const { return getB("Indent"); }
+    int getIndent() const { return getI("Indent"); }
 
     /// Get @ref Channel_ReportLevel "ReportLevel": report level.
     int getReportLevel() const { return getI("ReportLevel"); }

@@ -157,6 +157,25 @@ class TestMapping(MappingTestCase):
         out_points2 = mapping.applyInverse([])
         self.assertEqual(len(out_points2), 0)
 
+    def test_tranGrid(self):
+        """Test that the grid transformations give the same points as
+        applyForward and applyInverse, with dimensions (nPts, nAxes).
+        """
+        matrix = np.array([[1.0, 2.0], [3.0, 5.0], [7.0, 11.0]])
+        mapping = ast.ShiftMap([100, 200]).then(ast.MatrixMap(matrix))
+        lbnd = [1, 1]
+        ubnd = [4, 2]
+        # The first axis varies fastest.
+        grid = np.array([[x, y] for y in range(1, 3) for x in range(1, 5)], dtype=float)
+        result = mapping.tranGridForward(lbnd, ubnd, 0.0, 100, len(grid))
+        self.assertEqual(result.shape, (len(grid), 3))
+        assert_allclose(result, mapping.applyForward(grid.T.copy()).T)
+
+        mapping = ast.ShiftMap([100, 200])
+        result = mapping.tranGridInverse(lbnd, ubnd, 0.0, 100, len(grid))
+        self.assertEqual(result.shape, (len(grid), 2))
+        assert_allclose(result, grid - [100, 200])
+
 
 if __name__ == "__main__":
     unittest.main()

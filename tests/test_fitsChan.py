@@ -873,13 +873,58 @@ class TestFitsChan(ObjectTestCase):
 
         # Test stringification
         header = str(fc)
-        self.assertIn("BOOL    =                    1", header)
+        self.assertIn("BOOL    =                    T", header)
 
         # All the items
         collected = []
         for k, v in fc.items():
             collected.append((k, v))
         self.assertEqual(len(collected), len(fc))
+
+    def test_FitsChanStringTooLong(self):
+        """Test that a string which does not fit on a card gives an exception
+        and that the FitsChan can be deleted afterwards.
+        """
+        # An apostrophe takes two characters in a FITS header.
+        for value in ("x" * 69, "Barnard's star" + "x" * 54):
+            with self.subTest(value=value):
+                fc = ast.FitsChan(ast.StringStream())
+                fc.setFitsS("LONGSTR", value)
+                fc.clearCard()
+                with self.assertRaises(RuntimeError):
+                    fc.findFits("LONGSTR", False)
+                del fc
+                # The failed write is not reported by an unrelated call.
+                self.assertEqual(ast.UnitMap(2).nIn, 2)
+
+    def test_FitsChanIndexOutOfRange(self):
+        """Test negative indices before the start of the header"""
+        fc = ast.FitsChan(ast.StringStream())
+        for name in ("AAA", "BBB", "CCC"):
+            fc[name] = name
+        before = str(fc)
+        self.assertEqual(fc[-3], fc[0])
+        for index in (-4, -10):
+            with self.assertRaises(IndexError):
+                fc[index]
+            with self.assertRaises(IndexError):
+                fc[index] = "ZZZ     = 9"
+        self.assertEqual(str(fc), before)
+
+    def test_FitsChanSetBool(self):
+        """Test that a bool gives a FITS logical value"""
+        fc = ast.FitsChan(ast.StringStream())
+        fc["FLAG"] = True
+        self.assertEqual(fc.getFitsL("FLAG").value, True)
+        self.assertEqual(fc[0].rstrip(), "FLAG    =                    T")
+        self.assertIs(fc["FLAG"], True)
+
+    def test_FitsChanGetIgnoresCase(self):
+        """Test that keywords in lower case are found, as they are by `in`"""
+        fc = ast.FitsChan(ast.StringStream())
+        fc["AAA"] = 5
+        self.assertIn("aaa", fc)
+        self.assertEqual(fc["aaa"], 5)
 
 
 if __name__ == "__main__":
