@@ -37,10 +37,10 @@ namespace detail {
 static const int FITSLEN = 80;
 
 /// A wrapper around astAnnul; intended as a custom deleter for std::unique_ptr
-inline void annulAstObject(AstObject *object) {
+inline void annulAstObject(AstObject *object) noexcept {
     if (object != nullptr) {
         astAnnul(object);
-        assertOK();
+        clearError();
     }
 }
 

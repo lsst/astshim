@@ -881,6 +881,22 @@ class TestFitsChan(ObjectTestCase):
             collected.append((k, v))
         self.assertEqual(len(collected), len(fc))
 
+    def test_FitsChanStringTooLong(self):
+        """Test that a string which does not fit on a card gives an exception
+        and that the FitsChan can be deleted afterwards.
+        """
+        # An apostrophe takes two characters in a FITS header.
+        for value in ("x" * 69, "Barnard's star" + "x" * 54):
+            with self.subTest(value=value):
+                fc = ast.FitsChan(ast.StringStream())
+                fc.setFitsS("LONGSTR", value)
+                fc.clearCard()
+                with self.assertRaises(RuntimeError):
+                    fc.findFits("LONGSTR", False)
+                del fc
+                # The failed write is not reported by an unrelated call.
+                self.assertEqual(ast.UnitMap(2).nIn, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -62,6 +62,14 @@ void assertOK(AstObject *rawPtr1, AstObject *rawPtr2) {
     }
 }
 
+void clearError() noexcept {
+    try {
+        assertOK();
+    } catch (std::exception const &) {
+        // assertOK has cleared the status and the message.
+    }
+}
+
 ConstArray2D arrayFromVector(std::vector<double> const &vec, int nAxes) {
     return static_cast<ConstArray2D>(arrayFromVector(const_cast<std::vector<double> &>(vec), nAxes));
 }

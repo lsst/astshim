@@ -54,6 +54,7 @@ FitsChan::~FitsChan() {
     // which is too late
     astWriteFits(getRawPtr());
     // No 'assertOK' here: can't throw in a Dtor.
+    clearError();
 }
 
 FoundValue<std::complex<double>> FitsChan::getFitsCF(std::string const &name,
