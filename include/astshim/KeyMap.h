@@ -410,7 +410,7 @@ public:
         // to simplify memory management, create the key with the first element and append the rest
         for (int i = 0, size = vec.size(); i < size; ++i) {
             if (i == 0) {
-                putC(key, vec[0]);
+                putC(key, vec[0], comment);
             } else {
                 append(key, vec[i]);
             }
@@ -422,6 +422,7 @@ public:
         AstObject *rawCopy = reinterpret_cast<AstObject *>(astCopy(obj.getRawPtr()));
         astMapPut0A(reinterpret_cast<AstKeyMap *>(getRawPtr()), key.c_str(), rawCopy, comment.c_str());
         assertOK(rawCopy);
+        astAnnul(rawCopy);  // the KeyMap has its own pointer
     }
 
     /// Add a vector of shared pointer to Object; the objects are deep copied
@@ -432,7 +433,7 @@ public:
         for (int i = 0, size = vec.size(); i < size; ++i) {
             if (i == 0) {
                 // initialize the key with the first element
-                putA(key, *vec[0]);
+                putA(key, *vec[0], comment);
             } else {
                 append(key, *vec[i]);
             }
@@ -498,6 +499,7 @@ public:
         AstObject *rawCopy = reinterpret_cast<AstObject *>(astCopy(value.getRawPtr()));
         astMapPutElemA(reinterpret_cast<AstKeyMap *>(getRawPtr()), key.c_str(), i, rawCopy);
         assertOK(rawCopy);
+        astAnnul(rawCopy);  // the KeyMap has its own pointer
     }
 
     /// Replace an element of a vector of doubles in a KeyMap
@@ -548,6 +550,7 @@ public:
         AstObject *rawCopy = reinterpret_cast<AstObject *>(astCopy(value.getRawPtr()));
         astMapPutElemA(reinterpret_cast<AstKeyMap *>(getRawPtr()), key.c_str(), i, rawCopy);
         assertOK(rawCopy);
+        astAnnul(rawCopy);  // the KeyMap has its own pointer
     }
 
     /**
