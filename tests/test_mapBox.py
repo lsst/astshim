@@ -48,6 +48,26 @@ class TestMapBox(MappingTestCase):
             self.assertAlmostEqual(mapbox.xl[i, i], mapbox2.xl[i, i])
             self.assertAlmostEqual(mapbox.xu[i, i], mapbox2.xu[i, i])
 
+    def test_MapBoxDifferentAxes(self):
+        """Test that the input points have one value for each input axis"""
+        for nin, nout in ((3, 1), (3, 2), (2, 3)):
+            with self.subTest(nin=nin, nout=nout):
+                matrix = np.arange(1, 1 + nin * nout, dtype=float).reshape(nout, nin)
+                lbnd = np.zeros(nin)
+                ubnd = np.arange(1, 1 + nin, dtype=float)
+                mapbox = ast.MapBox(ast.MatrixMap(matrix), lbnd, ubnd)
+                self.assertEqual(mapbox.xl.shape, (nout, nin))
+                self.assertEqual(mapbox.xu.shape, (nout, nin))
+                # All coefficients are positive: the corners give the bounds.
+                assert_allclose(mapbox.xl, np.broadcast_to(lbnd, (nout, nin)), atol=1e-7)
+                assert_allclose(mapbox.xu, np.broadcast_to(ubnd, (nout, nin)))
+                assert_allclose(mapbox.ubndOut, matrix @ ubnd)
+
+    def test_MapBoxInvalidOutCoord(self):
+        """Test that output axes start at 1"""
+        with self.assertRaises(ValueError):
+            ast.MapBox(ast.UnitMap(2), [0, 0], [1, 1], 0, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -58,7 +58,7 @@ void MapBox::_compute(Mapping const& map, std::vector<double> const& lbnd, std::
         os << "maxOutCoord = " << maxOutCoord << " not in range [1, " << nout << "], or 0 for all remaining";
         throw std::invalid_argument(os.str());
     }
-    if ((minOutCoord < 0) || (minOutCoord > maxOutCoord)) {
+    if ((minOutCoord < 1) || (minOutCoord > maxOutCoord)) {
         std::ostringstream os;
         os << "minOutCoord = " << minOutCoord << " not in range [1, " << maxOutCoord << "]";
         throw std::invalid_argument(os.str());
@@ -66,8 +66,8 @@ void MapBox::_compute(Mapping const& map, std::vector<double> const& lbnd, std::
     int const npoints = 1 + maxOutCoord - minOutCoord;
     lbndOut.reserve(npoints);
     ubndOut.reserve(npoints);
-    xl = ndarray::allocate(ndarray::makeVector(npoints, nout));
-    xu = ndarray::allocate(ndarray::makeVector(npoints, nout));
+    xl = ndarray::allocate(ndarray::makeVector(npoints, nin));
+    xu = ndarray::allocate(ndarray::makeVector(npoints, nin));
     bool const forward = true;
     double lbndOut_i;
     double ubndOut_i;
