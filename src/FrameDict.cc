@@ -38,6 +38,12 @@ void FrameDict::addFrame(int iframe, Mapping const &map, Frame const &frame) {
     _update(*copy);
 }
 
+void FrameDict::addAxes(Frame const &frame) {
+    auto copy = getFrameSet();
+    copy->addAxes(frame);
+    _update(*copy);
+}
+
 void FrameDict::addFrame(std::string const &domain, Mapping const &map, Frame const &frame) {
     addFrame(getIndex(domain), map, frame);
 }
