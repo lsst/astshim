@@ -75,7 +75,7 @@ public:
     std::shared_ptr<ZoomMap> copy() const { return std::static_pointer_cast<ZoomMap>(copyPolymorphic()); }
 
     /// Get @ref ZoomMap_Zoom "Zoom": scale factor
-    double getZoom() const { return getF("Zoom"); }
+    double getZoom() const { return getD("Zoom"); }
 
 protected:
     virtual std::shared_ptr<Object> copyPolymorphic() const override {

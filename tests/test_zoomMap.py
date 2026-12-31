@@ -35,6 +35,10 @@ class TestZoomMap(MappingTestCase):
                 topos = zoommap.applyForward(indata)
                 assert_allclose(indata * zoom, topos)
 
+    def test_ZoomMapPrecision(self):
+        """Test that the zoom has double precision"""
+        self.assertEqual(ast.ZoomMap(2, 1.1).zoom, 1.1)
+
 
 if __name__ == "__main__":
     unittest.main()
